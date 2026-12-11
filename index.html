@@ -3719,7 +3719,7 @@
 
   var pin = document.createElement('div');
   pin.id = 'kSync';
-  pin.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;font:11px -apple-system,sans-serif;padding:3px 8px;border-radius:10px;background:rgba(0,0,0,.55);color:#fff;opacity:.75;pointer-events:none';
+  pin.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;font:11px -apple-system,sans-serif;padding:3px 8px;border-radius:10px;background:rgba(0,0,0,.55);color:#fff;opacity:.75;pointer-events:none;max-width:92vw;word-break:break-word';
   pin.textContent = 'sin conexión';
   document.addEventListener('DOMContentLoaded', function(){ document.body.appendChild(pin); });
 
@@ -3734,8 +3734,11 @@
       method: "POST",
       headers: Object.assign({}, cab, { "Prefer": "resolution=merge-duplicates" }),
       body: JSON.stringify([{ clave: clave, valor: valor, actualizado: new Date().toISOString() }])
-    }).then(function(r){ marca(r.ok ? 'guardado' : 'error al guardar'); })
-      .catch(function(){ marca('sin conexión'); });
+    }).then(function(r){
+        if (r.ok) { marca('guardado'); return; }
+        r.text().then(function(t){ marca('error ' + r.status + ': ' + String(t).slice(0,120)); });
+      })
+      .catch(function(e){ marca('sin red: ' + String(e.message||e).slice(0,80)); });
   }
 
   var setOrig = Storage.prototype.setItem;
@@ -3747,7 +3750,11 @@
   function bajar(){
     if (!navigator.onLine) { marca('sin conexión'); return; }
     fetch(URL_SUPA + "/rest/v1/estado?select=clave,valor,actualizado", { headers: cab })
-      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(r){
+        if (r.ok) return r.json();
+        r.text().then(function(t){ marca('lectura ' + r.status + ': ' + String(t).slice(0,120)); });
+        return null;
+      })
       .then(function(filas){
         if (!filas) return;
         marca('al día');
