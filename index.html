@@ -3709,5 +3709,76 @@
   setTimeout(pinta, 100);
 })();
 </script>
+<script>
+(function(){
+  var URL_SUPA = "https://zdvjvypkgmkipnwbcbnw.supabase.co";
+  var KEY_SUPA = "sb_publishable_p8CEgQ4HxtODXMIhEbB-og_msKitAUu";
+  var CLAVES = ["kaleta:mep:v3","kaleta:compras:v1","kaleta:movidas:v1","kaleta:edit:v1"];
+  var cab = { "apikey": KEY_SUPA, "Authorization": "Bearer " + KEY_SUPA, "Content-Type": "application/json" };
+  var ultimoToque = 0, sellos = {}, parado = false;
+
+  var pin = document.createElement('div');
+  pin.id = 'kSync';
+  pin.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;font:11px -apple-system,sans-serif;padding:3px 8px;border-radius:10px;background:rgba(0,0,0,.55);color:#fff;opacity:.75;pointer-events:none';
+  pin.textContent = 'sin conexión';
+  document.addEventListener('DOMContentLoaded', function(){ document.body.appendChild(pin); });
+
+  function marca(txt){ pin.textContent = txt; }
+
+  document.addEventListener('click', function(){ ultimoToque = Date.now(); }, true);
+  document.addEventListener('input', function(){ ultimoToque = Date.now(); }, true);
+
+  function subir(clave, valor){
+    if (!navigator.onLine) { marca('sin conexión'); return; }
+    fetch(URL_SUPA + "/rest/v1/estado", {
+      method: "POST",
+      headers: Object.assign({}, cab, { "Prefer": "resolution=merge-duplicates" }),
+      body: JSON.stringify([{ clave: clave, valor: valor, actualizado: new Date().toISOString() }])
+    }).then(function(r){ marca(r.ok ? 'guardado' : 'error al guardar'); })
+      .catch(function(){ marca('sin conexión'); });
+  }
+
+  var setOrig = Storage.prototype.setItem;
+  Storage.prototype.setItem = function(k, v){
+    setOrig.call(this, k, v);
+    if (CLAVES.indexOf(k) >= 0 && !parado) subir(k, v);
+  };
+
+  function bajar(){
+    if (!navigator.onLine) { marca('sin conexión'); return; }
+    fetch(URL_SUPA + "/rest/v1/estado?select=clave,valor,actualizado", { headers: cab })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(filas){
+        if (!filas) return;
+        marca('al día');
+        var cambio = false;
+        filas.forEach(function(f){
+          if (CLAVES.indexOf(f.clave) < 0) return;
+          if (sellos[f.clave] === f.actualizado) return;
+          var local = null;
+          try { local = localStorage.getItem(f.clave); } catch(e){}
+          sellos[f.clave] = f.actualizado;
+          if (local !== f.valor){
+            parado = true;
+            try { setOrig.call(localStorage, f.clave, f.valor); } catch(e){}
+            parado = false;
+            cambio = true;
+          }
+        });
+        if (cambio && Date.now() - ultimoToque > 6000) location.reload();
+      })
+      .catch(function(){ marca('sin conexión'); });
+  }
+
+  function arranque(){
+    bajar();
+    setInterval(bajar, 12000);
+    window.addEventListener('online', bajar);
+    window.addEventListener('offline', function(){ marca('sin conexión'); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranque);
+  else arranque();
+})();
+</script>
 </body>
 </html>
