@@ -179,6 +179,37 @@
   #limpiarC{ display:none; font:inherit; font-size:14px; color:#0F262B; background:transparent;
     border:1px solid #BFCAC3; border-radius:999px; padding:8px 14px; cursor:pointer; }
 
+  .rnueva{ display:block; width:100%; font:inherit; font-size:16px; font-weight:700; color:#F3F6F2; background:#1C6875; border:0; border-radius:8px; padding:12px; margin:4px 0 6px; cursor:pointer; }
+  .mr-acc{ display:flex; gap:10px; margin:12px 0 6px; }
+  .mr-acc button{ font:inherit; font-size:14px; background:transparent; border:1px solid #1C6875; color:#1C6875; border-radius:999px; padding:7px 14px; cursor:pointer; }
+  .mr-acc button.b{ border-color:#8E3320; color:#8E3320; }
+  #rEd{ position:fixed; inset:0; z-index:150; background:#E7EBE7; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:14px 16px calc(120px + env(safe-area-inset-bottom)); color:#0F262B; }
+  #rEd[hidden]{ display:none; }
+  #rEd h2{ font-size:20px; margin:4px 0 12px; }
+  #rEd label.c{ display:block; font-size:12px; color:#4E6367; margin:10px 0 0; }
+  #rEd input, #rEd select{ font:inherit; font-size:16px; color:#0F262B; background:#F3F6F2; border:1px solid #BFCAC3; border-radius:4px; padding:9px 8px; width:100%; box-sizing:border-box; margin-top:4px; }
+  #rEd .dos{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  #rEd .lin{ background:#F3F6F2; border:1px solid #BFCAC3; border-radius:8px; padding:10px; margin-top:12px; }
+  #rEd .lin .tres{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  #rEd .lin .tres label{ font-size:12px; color:#4E6367; }
+  #rEd .lin .res{ display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:15px; }
+  #rEd .lin .res b{ font-variant-numeric:tabular-nums; }
+  #rEd .lin .quitar{ font:inherit; font-size:13px; color:#8E3320; background:none; border:0; padding:4px 0; cursor:pointer; }
+  #rEd .mas{ font:inherit; font-size:15px; font-weight:600; color:#1C6875; background:transparent; border:1px dashed #1C6875; border-radius:8px; padding:11px; width:100%; margin-top:12px; cursor:pointer; }
+  #rEd .tot{ position:fixed; left:0; right:0; bottom:0; background:#0F262B; color:#F3F6F2; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); font-variant-numeric:tabular-nums; }
+  #rEd .tot .fl{ display:flex; justify-content:space-between; font-size:14px; padding:1px 0; }
+  #rEd .tot .fl.g{ font-size:17px; font-weight:700; }
+  #rEd .tot .bt{ display:flex; gap:10px; margin-top:8px; }
+  #rEd .tot .bt button{ flex:1; font:inherit; font-size:15px; font-weight:700; border-radius:999px; padding:10px; cursor:pointer; border:1px solid #F3F6F2; background:transparent; color:#F3F6F2; }
+  #rEd .tot .bt button.si{ background:#F3F6F2; color:#0F262B; }
+  #rEd .elegido{ display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:16px; font-weight:600; }
+  #rEd .cambiar{ font:inherit; font-size:13px; color:#1C6875; background:none; border:1px solid #1C6875; border-radius:999px; padding:5px 11px; cursor:pointer; white-space:nowrap; }
+  #rEd .rres{ margin-top:6px; }
+  #rEd .rop{ display:flex; justify-content:space-between; width:100%; text-align:left; font:inherit; font-size:15px; color:#0F262B; background:#fff; border:1px solid #DDE3DE; border-radius:6px; padding:10px; margin-top:6px; cursor:pointer; }
+  #rEd .rop small{ color:#4E6367; font-size:13px; white-space:nowrap; padding-left:8px; }
+  #rEd .rop.otro{ color:#1C6875; font-weight:600; }
+  #rEd .rayuda{ font-size:13px; color:#4E6367; margin:6px 0 0; }
+  .fcv{ color:#2E6B3E; } .fca{ color:#8A6A12; } .fcr{ color:#8E3320; }
   #recetario{ display:none; }
   body.v-recetas #recetario{ display:block !important; min-height:70vh; }
   body.v-recetas #lista, body.v-recetas #compras, body.v-recetas .campos,
@@ -308,6 +339,33 @@
   #recetario .ficha td.n:last-child{ color:#1C6875; font-weight:600; width:80px; }
   #carta-actual .cod, #subrecetas-actual .cod{ color:#8E3320; }
 
+  #ventas{ display:none; }
+  body.v-ventas #ventas{ display:block !important; padding-bottom:40px; }
+  body.v-ventas #lista, body.v-ventas #compras, body.v-ventas #recetario, body.v-ventas #costos, body.v-ventas .campos,
+  body.v-ventas .barra, body.v-ventas #ayuda, body.v-ventas .tira, body.v-ventas .busca,
+  body.v-ventas #volatil, body.v-ventas .pie, body.v-ventas #totalCompra{ display:none !important; }
+  body.v-ventas .pestanas button[data-v="ventas"]{background:#0F262B;color:var(--alto)}
+  #ventas .vsem{ display:block; font-size:12px; color:#4E6367; margin:14px 0 4px; }
+  #ventas .vsem input{ font:inherit; font-size:16px; width:100%; box-sizing:border-box; background:#F3F6F2; border:1px solid #BFCAC3; border-radius:3px; padding:9px 10px; color:#0F262B; margin-top:4px; }
+  #ventas .vtot{ background:#0F262B; color:#F3F6F2; border-radius:6px; padding:12px 14px; margin:12px 0; font-variant-numeric:tabular-nums; }
+  #ventas .vtot div{ display:flex; justify-content:space-between; font-size:15px; padding:2px 0; }
+  #ventas .vtot .g{ font-size:19px; font-weight:700; border-top:1px solid #4E6367; margin-top:6px; padding-top:6px; }
+  #ventas .vfila{ display:flex; align-items:center; gap:10px; border-top:1px solid #DDE3DE; padding:8px 0; }
+  #ventas .vfila .vn{ flex:1; font-size:15px; }
+  #ventas .vfila .vn small{ display:block; font-size:12px; color:#4E6367; font-variant-numeric:tabular-nums; }
+  #ventas .vfila input{ font:inherit; font-size:16px; width:64px; text-align:right; background:#F3F6F2; border:1px solid #BFCAC3; border-radius:3px; padding:7px 8px; color:#0F262B; }
+  #ventas .votro{ display:grid; grid-template-columns:1fr 64px 64px 56px; gap:6px; border-top:1px solid #DDE3DE; padding:8px 0; }
+  #ventas .votro input{ font:inherit; font-size:15px; min-width:0; background:#F3F6F2; border:1px solid #BFCAC3; border-radius:3px; padding:7px 6px; color:#0F262B; }
+  #ventas h2{ font-size:15px; margin:22px 0 4px; color:#1C6875; }
+  #ventas .vbot{ display:flex; gap:10px; margin-top:20px; }
+  #ventas .vbot button{ font:inherit; font-size:14px; background:transparent; border:1px solid #1C6875; color:#1C6875; border-radius:999px; padding:8px 14px; cursor:pointer; }
+  #ventas .vbot button.b{ border-color:#8E3320; color:#8E3320; }
+  #ventas .hfila{ border-top:1px solid #DDE3DE; padding:8px 0; }
+  #ventas .hfila .a{ display:flex; justify-content:space-between; gap:10px; font-size:15px; }
+  #ventas .hfila .a b{ font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #ventas .hfila small{ display:block; font-size:12px; color:#4E6367; font-variant-numeric:tabular-nums; margin-top:2px; }
+  #ventas .hfila.duda{ background:#FFF4CC; padding-left:6px; padding-right:6px; }
+  #ventas .hfila .nt{ color:#8E3320; }
   #costos{ display:none; }
   body.v-costos #costos{ display:block !important; padding-bottom:30px; }
   body.v-costos #lista, body.v-costos #compras, body.v-costos #recetario, body.v-costos .campos,
@@ -366,6 +424,7 @@
   <button type="button" class="tarjeta" data-ir="recetas">
     <span class="t">Recetario</span><span class="d">Fichas técnicas, con buscador</span></button>
   <button type="button" class="tarjeta" data-ir="costos"><span class="t">Costos del menú</span><span class="d">Coste, precio y margen de cada plato</span></button>
+  <button type="button" class="tarjeta" data-ir="ventas"><span class="t">Ventas</span><span class="d">Platos vendidos, IVA y ganancia de la semana</span></button>
   <button type="button" class="enlace" data-ir="arch">Guardadas</button>
 </main>
   <div class="campos">
@@ -619,6 +678,8 @@
 
 <main id="recetario">
 <div class="buscador"><input type="search" id="buscaR" placeholder="Buscar ficha" autocomplete="off"></div>
+<button type="button" class="rnueva" id="rNueva">+ Nueva receta</button>
+<section class="rgrupo" id="mis-recetas" hidden><h2>Mis recetas</h2><div id="misLista"></div></section>
 <section class="rgrupo" id="carta-actual"><h2>Carta actual, diciembre 2026</h2>
 <details class="ficha" data-b="montadito de presa ibérica y brie">
 <summary><span class="cod">€</span><span class="nom">Montadito de presa ibérica y brie</span></summary>
@@ -728,12 +789,12 @@
 </details>
 <details class="ficha" data-b="cazuelita de oreja">
 <summary><span class="cod">€</span><span class="nom">Cazuelita de oreja</span></summary>
-<p class="sub">Precio de venta 12,00 € · coste 0,64 € · margen 10,27 €</p>
+<p class="sub">Precio de venta 12,00 € · coste 1,10 € · margen 9,81 €</p>
 <h3>Ingredientes por ración</h3><table><tbody>
-<tr><td>Oreja cocida adobada</td><td class="n">100 g</td><td class="n">0,64 €</td></tr>
+<tr><td>Oreja cocida adobada</td><td class="n">100 g</td><td class="n">0,77 €</td></tr>
 <tr><td>Pan</td><td class="n">3 rebanadas</td><td class="n">0,33 €</td></tr>
 </tbody></table>
-<h3>Nota</h3><div class="lineas"><p>Coste con pan: 0,97 €.</p></div>
+<h3>Nota</h3><div class="lineas"><p>Coste con pan: 1,10 €. Oreja Makro 8 dic: 14,65 € la bolsa de 1,9 kg.</p></div>
 </details>
 <details class="ficha" data-b="helado frito de pistacho">
 <summary><span class="cod">€</span><span class="nom">Helado frito de pistacho</span></summary>
@@ -2820,7 +2881,7 @@
 <details class="cfila amarillo"><summary><div class="ctop"><span class="cnom">Anchoa del Cantábrico en mariposa</span><span class="cpct">31 %</span></div><div class="cdat">Coste 2,24 € · sin IVA 7,27 € · PVP 8,00 € · gana 5,03 €</div><div class="cnota">La anchoa se cuenta a 6 por lata.</div></summary><table class="cing"><tbody><tr><td>Anchoa</td><td class="q">1 ud</td><td class="p">2,07 €</td></tr><tr><td>Galleta de hojaldre</td><td class="q">1 ud</td><td class="p">0,05 €</td></tr><tr><td>Crema de queso viejo</td><td class="q">6 g</td><td class="p">0,12 €</td></tr></tbody></table></details>
 <details class="cfila amarillo"><summary><div class="ctop"><span class="cnom">Gilda de anchoa o de boquerón</span><span class="cpct">33 %</span></div><div class="cdat">Coste 0,76 € · sin IVA 2,27 € · PVP 2,50 € · gana 1,51 €</div></summary><table class="cing"><tbody><tr><td>Gilda comprada</td><td class="q">1 ud</td><td class="p">0,76 €</td></tr></tbody></table></details>
 <details class="cfila verde"><summary><div class="ctop"><span class="cnom">Cazuelita de morcilla de Burgos</span><span class="cpct">9 %</span></div><div class="cdat">Coste 0,97 € · sin IVA 10,91 € · PVP 12,00 € · gana 9,94 €</div></summary><table class="cing"><tbody><tr><td>Morcilla de Burgos</td><td class="q">100 g</td><td class="p">0,56 €</td></tr><tr><td>Crema de boniato</td><td class="q">50 g</td><td class="p">0,08 €</td></tr><tr><td>Pan</td><td class="q">3 rebanadas</td><td class="p">0,33 €</td></tr></tbody></table></details>
-<details class="cfila verde"><summary><div class="ctop"><span class="cnom">Cazuelita de oreja</span><span class="cpct">9 %</span></div><div class="cdat">Coste 0,99 € · sin IVA 10,91 € · PVP 12,00 € · gana 9,92 €</div></summary><table class="cing"><tbody><tr><td>Oreja cocida adobada</td><td class="q">100 g</td><td class="p">0,66 €</td></tr><tr><td>Pan</td><td class="q">3 rebanadas</td><td class="p">0,33 €</td></tr></tbody></table></details>
+<details class="cfila verde"><summary><div class="ctop"><span class="cnom">Cazuelita de oreja</span><span class="cpct">10 %</span></div><div class="cdat">Coste 1,10 € · sin IVA 10,91 € · PVP 12,00 € · gana 9,81 €</div></summary><table class="cing"><tbody><tr><td>Oreja cocida adobada</td><td class="q">100 g</td><td class="p">0,77 €</td></tr><tr><td>Pan</td><td class="q">3 rebanadas</td><td class="p">0,33 €</td></tr></tbody></table></details>
 <details class="cfila rojo"><summary><div class="ctop"><span class="cnom">Tabla de quesos</span><span class="cpct">41 %</span></div><div class="cdat">Coste 6,01 € · sin IVA 14,55 € · PVP 16,00 € · gana 8,54 €</div><div class="cnota">Payoyo e Idiazábal a 100 g cada uno.</div></summary><table class="cing"><tbody><tr><td>Queso payoyo</td><td class="q">100 g</td><td class="p">1,98 €</td></tr><tr><td>Idiazábal ahumado</td><td class="q">100 g</td><td class="p">2,74 €</td></tr><tr><td>Nueces</td><td class="q">100 g</td><td class="p">1,18 €</td></tr><tr><td>Uvas al Jerez</td><td class="q">40 g</td><td class="p">0,11 €</td></tr></tbody></table></details>
 <details class="cfila rojo"><summary><div class="ctop"><span class="cnom">Media tabla de quesos</span><span class="cpct">41 %</span></div><div class="cdat">Coste 3,01 € · sin IVA 7,27 € · PVP 8,00 € · gana 4,26 €</div></summary><table class="cing"><tbody><tr><td>Queso payoyo</td><td class="q">50 g</td><td class="p">0,99 €</td></tr><tr><td>Idiazábal ahumado</td><td class="q">50 g</td><td class="p">1,37 €</td></tr><tr><td>Nueces</td><td class="q">50 g</td><td class="p">0,59 €</td></tr><tr><td>Uvas al Jerez</td><td class="q">20 g</td><td class="p">0,06 €</td></tr></tbody></table></details>
 <details class="cfila rojo"><summary><div class="ctop"><span class="cnom">Milhojas de patata con pulled pork</span><span class="cpct">69 %</span></div><div class="cdat">Coste 2,52 € · sin IVA 3,64 € · PVP 4,00 € · gana 1,12 €</div><div class="cnota">La milhoja comprada se lleva 2,00 €.</div></summary><table class="cing"><tbody><tr><td>Milhojas de patata</td><td class="q">100 g</td><td class="p">2,00 €</td></tr><tr><td>Pulled pork</td><td class="q">60 g</td><td class="p">0,34 €</td></tr><tr><td>Salsa brava</td><td class="q">puntos</td><td class="p">0,05 €</td></tr><tr><td>Cebolla encurtida</td><td class="q">60 g</td><td class="p">0,13 €</td></tr></tbody></table></details>
@@ -2839,6 +2900,22 @@
 
 
 <details class="cfila amarillo"><summary><div class="ctop"><span class="cnom">Croquetas del día, ración de 6</span><span class="cpct">40 %</span></div><div class="cdat">Coste 4,32 € · sin IVA 10,91 € · PVP 12,00 € · gana 6,59 €</div><div class="cnota">Precio fijo. El coste va de 3,00 € a 4,32 € según el sabor. Se muestra el peor caso, el gambón.</div></summary><table class="cing"><tbody><tr><td>Croqueta de cecina o pollo</td><td class="q">6 uds</td><td class="p">3,00 €</td></tr><tr><td>Croqueta de boletus y trufa</td><td class="q">6 uds</td><td class="p">3,90 €</td></tr><tr><td>Croqueta de chuleta</td><td class="q">6 uds</td><td class="p">4,26 €</td></tr><tr><td>Croqueta de gambón</td><td class="q">6 uds</td><td class="p">4,32 €</td></tr></tbody></table></details><details class="cfila amarillo"><summary><div class="ctop"><span class="cnom">Croquetas del día, media ración de 3</span><span class="cpct">34 %</span></div><div class="cdat">Coste 2,16 € · sin IVA 6,36 € · PVP 7,00 € · gana 4,20 €</div><div class="cnota">Precio fijo. El coste va de 1,50 € a 2,16 € según el sabor. Se muestra el peor caso, el gambón.</div></summary><table class="cing"><tbody><tr><td>Croqueta de cecina o pollo</td><td class="q">3 uds</td><td class="p">1,50 €</td></tr><tr><td>Croqueta de boletus y trufa</td><td class="q">3 uds</td><td class="p">1,95 €</td></tr><tr><td>Croqueta de chuleta</td><td class="q">3 uds</td><td class="p">2,13 €</td></tr><tr><td>Croqueta de gambón</td><td class="q">3 uds</td><td class="p">2,16 €</td></tr></tbody></table></details><details class="cfila verde"><summary><div class="ctop"><span class="cnom">Gyozas del día, ración de 6</span><span class="cpct">16 %</span></div><div class="cdat">Coste 1,98 € · sin IVA 12,73 € · PVP 14,00 € · gana 10,75 €</div><div class="cnota">Precio fijo. El coste va de 0,94 € a 1,98 € según el tipo. Se muestra el peor caso, el pato.</div></summary><table class="cing"><tbody><tr><td>Gyoza de cabrito</td><td class="q">6 uds</td><td class="p">0,94 €</td></tr><tr><td>Gyoza de pollo black fungus</td><td class="q">6 uds</td><td class="p">1,14 €</td></tr><tr><td>Gyoza de vegetales</td><td class="q">6 uds</td><td class="p">1,26 €</td></tr><tr><td>Gyoza de langostino</td><td class="q">6 uds</td><td class="p">1,56 €</td></tr><tr><td>Gyoza de pato</td><td class="q">6 uds</td><td class="p">1,98 €</td></tr></tbody></table></details><details class="cfila verde"><summary><div class="ctop"><span class="cnom">Atún tartar con wasabi</span><span class="cpct">25 %</span></div><div class="cdat">Coste 3,19 € · sin IVA 12,73 € · PVP 14,00 € · gana 9,53 €</div><div class="cnota">Lomo Mackintosh a 29,90 €/kg con 15 % de merma: 35,17 €/kg útil.</div></summary><table class="cing"><tbody><tr><td>Atún rojo del lomo</td><td class="q">80 g</td><td class="p">2,81 €</td></tr><tr><td>Salsa de soya tartar</td><td class="q">30 g</td><td class="p">0,10 €</td></tr><tr><td>Sésamo blanco y negro</td><td class="q">10 g</td><td class="p">0,12 €</td></tr><tr><td>Cebollino</td><td class="q">5 g</td><td class="p">0,10 €</td></tr><tr><td>Galleta oblea</td><td class="q">1 ud</td><td class="p">no se cuenta</td></tr><tr><td>Mayo wasabi</td><td class="q">5 g</td><td class="p">0,06 €</td></tr></tbody></table></details><details class="cfila verde"><summary><div class="ctop"><span class="cnom">Atún tartar con trufa</span><span class="cpct">25 %</span></div><div class="cdat">Coste 3,23 € · sin IVA 12,73 € · PVP 14,00 € · gana 9,49 €</div><div class="cnota">Lomo Mackintosh a 29,90 €/kg con 15 % de merma: 35,17 €/kg útil.</div></summary><table class="cing"><tbody><tr><td>Atún rojo del lomo</td><td class="q">80 g</td><td class="p">2,81 €</td></tr><tr><td>Salsa de soya tartar</td><td class="q">30 g</td><td class="p">0,10 €</td></tr><tr><td>Sésamo blanco y negro</td><td class="q">10 g</td><td class="p">0,12 €</td></tr><tr><td>Cebollino</td><td class="q">5 g</td><td class="p">0,10 €</td></tr><tr><td>Galleta oblea</td><td class="q">1 ud</td><td class="p">no se cuenta</td></tr><tr><td>Aceite de trufa</td><td class="q">5 g</td><td class="p">0,10 €</td></tr></tbody></table></details><details class="cfila amarillo"><summary><div class="ctop"><span class="cnom">Atún tartar con foie</span><span class="cpct">39 %</span></div><div class="cdat">Coste 4,97 € · sin IVA 12,73 € · PVP 14,00 € · gana 7,75 €</div><div class="cnota">Lomo Mackintosh a 29,90 €/kg con 15 % de merma: 35,17 €/kg útil.</div></summary><table class="cing"><tbody><tr><td>Atún rojo del lomo</td><td class="q">80 g</td><td class="p">2,81 €</td></tr><tr><td>Salsa de soya tartar</td><td class="q">30 g</td><td class="p">0,10 €</td></tr><tr><td>Sésamo blanco y negro</td><td class="q">10 g</td><td class="p">0,12 €</td></tr><tr><td>Cebollino</td><td class="q">5 g</td><td class="p">0,10 €</td></tr><tr><td>Galleta oblea</td><td class="q">1 ud</td><td class="p">no se cuenta</td></tr><tr><td>Foie, media porción</td><td class="q">50 g</td><td class="p">1,84 €</td></tr></tbody></table></details><details class="cfila amarillo"><summary><div class="ctop"><span class="cnom">Tosta de ventresca curada</span><span class="cpct">31 %</span></div><div class="cdat">Coste 2,86 € · sin IVA 9,09 € · PVP 10,00 € · gana 6,23 €</div><div class="cnota">La ventresca sale del lomo de atún a 29,90 €/kg con 15 % de merma, o sea 35,17 €/kg útil.</div></summary><table class="cing"><tbody><tr><td>Ventresca del lomo</td><td class="q">70 g</td><td class="p">2,46 €</td></tr><tr><td>Pan macho</td><td class="q">1 rebanada</td><td class="p">0,32 €</td></tr><tr><td>Crema de guisantes</td><td class="q">10 g</td><td class="p">0,02 €</td></tr><tr><td>Uvas verdes</td><td class="q">al pase</td><td class="p">0,06 €</td></tr><tr><td>Tapenade</td><td class="q">10 g</td><td class="p">receta propia</td></tr></tbody></table></details><details class="cfila rojo"><summary><div class="ctop"><span class="cnom">Paté de ventresca</span><span class="cpct">43 %</span></div><div class="cdat">Coste 1,97 € · sin IVA 4,55 € · PVP 5,00 € · gana 2,58 €</div><div class="cnota">El paté se hace con ventresca del lomo, a 35,17 €/kg útil.</div></summary><table class="cing"><tbody><tr><td>Paté de ventresca</td><td class="q">50 g</td><td class="p">1,78 €</td></tr><tr><td>Pan</td><td class="q">1 rebanada</td><td class="p">0,11 €</td></tr><tr><td>Morrones agridulces</td><td class="q">20 g</td><td class="p">0,08 €</td></tr></tbody></table></details><details class="cfila verde"><summary><div class="ctop"><span class="cnom">Helado frito de chocolate</span><span class="cpct">16 %</span></div><div class="cdat">Coste 0,99 € · sin IVA 6,36 € · PVP 7,00 € · gana 5,37 €</div><div class="cnota">La bola cuesta lo mismo que la de pistacho. Crema de fresas: 500 g de nata y 250 g de fresa congelada.</div></summary><table class="cing"><tbody><tr><td>Bola de helado de chocolate</td><td class="q">1 ud</td><td class="p">0,58 €</td></tr><tr><td>Harina, huevo y panko</td><td class="q">empanado</td><td class="p">0,27 €</td></tr><tr><td>Crumble de avena y nueces</td><td class="q">10 g</td><td class="p">0,06 €</td></tr><tr><td>Crema de fresas</td><td class="q">20 g</td><td class="p">0,08 €</td></tr></tbody></table></details></main>
+<div id="rEd" hidden></div>
+<main id="ventas">
+<h2 style="margin-top:14px">Histórico del TPV · 1 sep a 12 dic 2026</h2>
+<p class="cintro">Importes reales del informe del TPV, solo cocina. La ganancia y el food cost solo cuentan los platos que tienen ficha de coste. Amarillo: unidades dudosas.</p>
+<div class="vtot" id="hTot"></div>
+<div id="hLista"></div>
+<h2 style="margin-top:34px">Calculadora de semana</h2>
+<p class="cintro">Para semanas que todavía no estén en el informe del TPV. No se suma al histórico. Pon las unidades vendidas de cada plato. Precio y coste salen de Costos. IVA 10 %, incluido en el precio. Ganancia = vendido sin IVA menos coste de producto. No resta personal ni otros gastos.</p>
+<label class="vsem">Semana<input type="text" id="vSemana" placeholder="Ej: 1 a 7 de diciembre"></label>
+<div class="vtot" id="vTot"></div>
+<h2>Platos de la carta</h2>
+<div id="vLista"></div>
+<h2>Otros platos (nombre, PVP con IVA, coste, unidades)</h2>
+<div id="vOtros"></div>
+<div class="vbot"><button type="button" id="vCopiar">Copiar resumen</button><button type="button" class="b" id="vBorrar">Borrar unidades</button></div>
+</main>
 <main id="compras">
 <section class="cgrupo" data-grupo="c-fyv"><div class="cab"><h2>Frutas y verduras</h2><span class="marcador" data-grupo="c-fyv"></span></div><ul>
 <li data-k="c-fyv:1" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-fyv:1"><span class="caja"></span><span class="texto">Alcachofa</span></label><small class="pre">0,95 €/corazón · bandeja 20 uds, 18,90 €, Makro, 1 dic</small><input type="text" class="cant" data-k="c-fyv:1" data-precio="0.95" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Alcachofa"></div></li>
@@ -2859,7 +2936,7 @@
 <li data-k="c-fyv:17" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-fyv:17"><span class="caja"></span><span class="texto">Papa</span></label><small class="pre">1,20 €/kg · patata Sanlúcar, Frutas Segura, 10 dic</small><input type="text" class="cant" data-k="c-fyv:17" data-precio="1.2" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Papa"></div></li>
 <li data-k="c-fyv:18" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-fyv:18"><span class="caja"></span><span class="texto">Patatas precocidas</span></label><small class="pre">2,62 €/kg · formato: 5,24 bolsa 2 kg</small><input type="text" class="cant" data-k="c-fyv:18" data-precio="2.62" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Patatas precocidas"></div></li>
 <li data-k="c-fyv:19" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-fyv:19"><span class="caja"></span><span class="texto">Perejil</span></label><small class="pre">1,40 €/manojo · Frutas Segura, 10 dic</small><input type="text" class="cant" data-k="c-fyv:19" data-precio="1.4" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Perejil"></div></li>
-<li data-k="c-fyv:20" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-fyv:20"><span class="caja"></span><span class="texto">Piña</span></label><input type="text" class="cant" data-k="c-fyv:20" placeholder="Cant." inputmode="text" aria-label="Cantidad de Piña"></div></li>
+<li data-k="c-fyv:20" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-fyv:20"><span class="caja"></span><span class="texto">Piña</span></label><small class="pre">1,30 €/kg · web Makro, pieza 2 kg a 2,85 € con IVA</small><input type="text" class="cant" data-k="c-fyv:20" data-precio="1.3" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Piña"></div></li>
 <li data-k="c-fyv:21" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-fyv:21"><span class="caja"></span><span class="texto">Remolacha</span></label><small class="pre">1,40 €/manojo · Frutas Segura, 10 dic</small><input type="text" class="cant" data-k="c-fyv:21" data-precio="1.4" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Remolacha"></div></li>
 <li data-k="c-fyv:22" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-fyv:22"><span class="caja"></span><span class="texto">Tomate</span></label><small class="pre">2,40 €/kg · tomate de pera, Frutas Segura, 10 dic</small><input type="text" class="cant" data-k="c-fyv:22" data-precio="2.4" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Tomate"></div></li>
 <li data-k="c-fyv:23" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-fyv:23"><span class="caja"></span><span class="texto">Uvas verdes</span></label><small class="pre">2,80 €/kg</small><input type="text" class="cant" data-k="c-fyv:23" data-precio="2.8" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Uvas verdes"></div></li>
@@ -2879,7 +2956,7 @@
 <li data-k="c-carnes:10" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:10"><span class="caja"></span><span class="texto">Tocino</span></label><small class="pre">18,31 €/kg · formato: 18,31 kg torrezno</small><input type="text" class="cant" data-k="c-carnes:10" data-precio="18.31" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Tocino"></div></li>
 <li data-k="c-carnes:11" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:11"><span class="caja"></span><span class="texto">Ventresca</span></label><small class="pre">79,50 €/kg · formato: 79,50 kg ahumada loncheada</small><input type="text" class="cant" data-k="c-carnes:11" data-precio="79.5" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Ventresca"></div></li>
 <li data-k="c-carnes:12" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:12"><span class="caja"></span><span class="texto">Anchoas del Cantábrico</span></label><small class="pre">2,07 €/anchoa · formato: 12,42 lata 6 a 8 uds</small><input type="text" class="cant" data-k="c-carnes:12" data-precio="2.07" data-uni="anchoa" placeholder="Cant." inputmode="text" aria-label="Cantidad de Anchoas del Cantábrico"></div></li>
-<li data-k="c-carnes:13" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:13"><span class="caja"></span><span class="texto">Aguja de cerdo</span></label><small class="pre">4,36 €/kg · Makro, 8 dic</small><input type="text" class="cant" data-k="c-carnes:13" data-precio="4.36" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Aguja de cerdo"></div></li><li data-k="c-carnes:14" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:14"><span class="caja"></span><span class="texto">Oreja de cerdo</span></label><small class="pre">6,63 €/kg · formato: bolsa 1,9 kg, 12,60 €</small><input type="text" class="cant" data-k="c-carnes:14" data-precio="6.63" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Oreja de cerdo"></div></li><li data-k="c-carnes:15" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:15"><span class="caja"></span><span class="texto">Croqueta de chuleta 35 g</span></label><small class="pre">0,71 €/ud · formato: caja 4 kg, 81,23 €</small><input type="text" class="cant" data-k="c-carnes:15" data-precio="0.71" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta de chuleta 35 g"></div></li><li data-k="c-carnes:16" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:16"><span class="caja"></span><span class="texto">Croqueta de gambón 35 g</span></label><small class="pre">0,72 €/ud · formato: caja 4 kg, 82,49 €</small><input type="text" class="cant" data-k="c-carnes:16" data-precio="0.72" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta de gambón 35 g"></div></li><li data-k="c-carnes:17" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:17"><span class="caja"></span><span class="texto">Croqueta de boletus y trufa 35 g</span></label><small class="pre">0,65 €/ud · formato: caja 4 kg, 74,07 €</small><input type="text" class="cant" data-k="c-carnes:17" data-precio="0.65" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta de boletus y trufa 35 g"></div></li><li data-k="c-carnes:18" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:18"><span class="caja"></span><span class="texto">Croqueta de cecina 35 g</span></label><small class="pre">0,50 €/ud · formato: caja 4 kg, 57,37 €</small><input type="text" class="cant" data-k="c-carnes:18" data-precio="0.5" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta de cecina 35 g"></div></li><li data-k="c-carnes:19" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:19"><span class="caja"></span><span class="texto">Croqueta de pollo al curry 35 g</span></label><small class="pre">0,50 €/ud · formato: caja 4 kg, 57,19 €</small><input type="text" class="cant" data-k="c-carnes:19" data-precio="0.5" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta de pollo al curry 35 g"></div></li><li data-k="c-carnes:20" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:20"><span class="caja"></span><span class="texto">Croqueta casera de jamón 1 kg</span></label><small class="pre">8,40 €/kg · formato: bolsa 1 kg</small><input type="text" class="cant" data-k="c-carnes:20" data-precio="8.4" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta casera de jamón 1 kg"></div></li><li data-k="c-carnes:21" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:21"><span class="caja"></span><span class="texto">Croqueta casera de boletus 1 kg</span></label><small class="pre">8,45 €/kg · formato: bolsa 1 kg</small><input type="text" class="cant" data-k="c-carnes:21" data-precio="8.45" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta casera de boletus 1 kg"></div></li><li data-k="c-carnes:22" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:22"><span class="caja"></span><span class="texto">Croqueta casera de chipirón 1 kg</span></label><small class="pre">8,60 €/kg · formato: bolsa 1 kg</small><input type="text" class="cant" data-k="c-carnes:22" data-precio="8.6" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta casera de chipirón 1 kg"></div></li><li data-k="c-carnes:23" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:23"><span class="caja"></span><span class="texto">Croqueta casera de pulpo 1 kg</span></label><small class="pre">12,68 €/kg · formato: bolsa 1 kg</small><input type="text" class="cant" data-k="c-carnes:23" data-precio="12.68" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta casera de pulpo 1 kg"></div></li><li data-k="c-carnes:24" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:24"><span class="caja"></span><span class="texto">Croqueta casera de bacalao 1 kg</span></label><small class="pre">5,84 €/kg · formato: bolsa 1 kg</small><input type="text" class="cant" data-k="c-carnes:24" data-precio="5.84" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta casera de bacalao 1 kg"></div></li><li data-k="c-carnes:25" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:25"><span class="caja"></span><span class="texto">Croqueta casera de rabo de vacuno 1 kg</span></label><small class="pre">9,80 €/kg · formato: bolsa 1 kg</small><input type="text" class="cant" data-k="c-carnes:25" data-precio="9.8" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta casera de rabo de vacuno 1 kg"></div></li><li data-k="c-carnes:26" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:26"><span class="caja"></span><span class="texto">Croqueta casera de angus 1 kg</span></label><small class="pre">5,84 €/kg · formato: bolsa 1 kg</small><input type="text" class="cant" data-k="c-carnes:26" data-precio="5.84" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta casera de angus 1 kg"></div></li><li data-k="c-carnes:27" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:27"><span class="caja"></span><span class="texto">Gyoza de langostino</span></label><small class="pre">0,26 €/ud · bolsa 600 g, 7,85 €, Makro, 1 dic</small><input type="text" class="cant" data-k="c-carnes:27" data-precio="0.26" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Gyoza de langostino"></div></li><li data-k="c-carnes:28" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:28"><span class="caja"></span><span class="texto">Gyoza de pato</span></label><small class="pre">0,33 €/ud · formato: bolsa 600 g, 9,78 €</small><input type="text" class="cant" data-k="c-carnes:28" data-precio="0.33" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Gyoza de pato"></div></li><li data-k="c-carnes:29" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:29"><span class="caja"></span><span class="texto">Gyoza de pollo black fungus</span></label><small class="pre">0,19 €/ud · formato: bolsa 600 g, 5,84 €</small><input type="text" class="cant" data-k="c-carnes:29" data-precio="0.19" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Gyoza de pollo black fungus"></div></li><li data-k="c-carnes:30" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:30"><span class="caja"></span><span class="texto">Gyoza de vegetales</span></label><small class="pre">0,26 €/ud · bolsa 600 g, 7,75 €, Makro, 1 dic</small><input type="text" class="cant" data-k="c-carnes:30" data-precio="0.26" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Gyoza de vegetales"></div></li><li data-k="c-carnes:31" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:31"><span class="caja"></span><span class="texto">Gyoza de cabrito lechal</span></label><small class="pre">0,16 €/ud · formato: paquete 2 kg, 15,71 € (pendiente de confirmar)</small><input type="text" class="cant" data-k="c-carnes:31" data-precio="0.16" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Gyoza de cabrito lechal"></div></li></ul><button type="button" class="anadir">Añadir preparación</button></section>
+<li data-k="c-carnes:13" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:13"><span class="caja"></span><span class="texto">Aguja de cerdo</span></label><small class="pre">4,36 €/kg · Makro, 8 dic</small><input type="text" class="cant" data-k="c-carnes:13" data-precio="4.36" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Aguja de cerdo"></div></li><li data-k="c-carnes:14" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:14"><span class="caja"></span><span class="texto">Oreja de cerdo</span></label><small class="pre">7,71 €/kg · bolsa 1,9 kg, 14,65 €, Makro, 8 dic</small><input type="text" class="cant" data-k="c-carnes:14" data-precio="7.71" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Oreja de cerdo"></div></li><li data-k="c-carnes:15" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:15"><span class="caja"></span><span class="texto">Croqueta de chuleta 35 g</span></label><small class="pre">0,71 €/ud · formato: caja 4 kg, 81,23 €</small><input type="text" class="cant" data-k="c-carnes:15" data-precio="0.71" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta de chuleta 35 g"></div></li><li data-k="c-carnes:16" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:16"><span class="caja"></span><span class="texto">Croqueta de gambón 35 g</span></label><small class="pre">0,72 €/ud · formato: caja 4 kg, 82,49 €</small><input type="text" class="cant" data-k="c-carnes:16" data-precio="0.72" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta de gambón 35 g"></div></li><li data-k="c-carnes:17" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:17"><span class="caja"></span><span class="texto">Croqueta de boletus y trufa 35 g</span></label><small class="pre">0,65 €/ud · formato: caja 4 kg, 74,07 €</small><input type="text" class="cant" data-k="c-carnes:17" data-precio="0.65" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta de boletus y trufa 35 g"></div></li><li data-k="c-carnes:18" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:18"><span class="caja"></span><span class="texto">Croqueta de cecina 35 g</span></label><small class="pre">0,50 €/ud · formato: caja 4 kg, 57,37 €</small><input type="text" class="cant" data-k="c-carnes:18" data-precio="0.5" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta de cecina 35 g"></div></li><li data-k="c-carnes:19" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:19"><span class="caja"></span><span class="texto">Croqueta de pollo al curry 35 g</span></label><small class="pre">0,50 €/ud · formato: caja 4 kg, 57,19 €</small><input type="text" class="cant" data-k="c-carnes:19" data-precio="0.5" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta de pollo al curry 35 g"></div></li><li data-k="c-carnes:20" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:20"><span class="caja"></span><span class="texto">Croqueta casera de jamón 1 kg</span></label><small class="pre">8,40 €/kg · formato: bolsa 1 kg</small><input type="text" class="cant" data-k="c-carnes:20" data-precio="8.4" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta casera de jamón 1 kg"></div></li><li data-k="c-carnes:21" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:21"><span class="caja"></span><span class="texto">Croqueta casera de boletus 1 kg</span></label><small class="pre">8,45 €/kg · formato: bolsa 1 kg</small><input type="text" class="cant" data-k="c-carnes:21" data-precio="8.45" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta casera de boletus 1 kg"></div></li><li data-k="c-carnes:22" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:22"><span class="caja"></span><span class="texto">Croqueta casera de chipirón 1 kg</span></label><small class="pre">8,60 €/kg · formato: bolsa 1 kg</small><input type="text" class="cant" data-k="c-carnes:22" data-precio="8.6" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta casera de chipirón 1 kg"></div></li><li data-k="c-carnes:23" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:23"><span class="caja"></span><span class="texto">Croqueta casera de pulpo 1 kg</span></label><small class="pre">12,68 €/kg · formato: bolsa 1 kg</small><input type="text" class="cant" data-k="c-carnes:23" data-precio="12.68" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta casera de pulpo 1 kg"></div></li><li data-k="c-carnes:24" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:24"><span class="caja"></span><span class="texto">Croqueta casera de bacalao 1 kg</span></label><small class="pre">5,84 €/kg · formato: bolsa 1 kg</small><input type="text" class="cant" data-k="c-carnes:24" data-precio="5.84" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta casera de bacalao 1 kg"></div></li><li data-k="c-carnes:25" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:25"><span class="caja"></span><span class="texto">Croqueta casera de rabo de vacuno 1 kg</span></label><small class="pre">9,80 €/kg · formato: bolsa 1 kg</small><input type="text" class="cant" data-k="c-carnes:25" data-precio="9.8" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta casera de rabo de vacuno 1 kg"></div></li><li data-k="c-carnes:26" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:26"><span class="caja"></span><span class="texto">Croqueta casera de angus 1 kg</span></label><small class="pre">5,84 €/kg · formato: bolsa 1 kg</small><input type="text" class="cant" data-k="c-carnes:26" data-precio="5.84" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Croqueta casera de angus 1 kg"></div></li><li data-k="c-carnes:27" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:27"><span class="caja"></span><span class="texto">Gyoza de langostino</span></label><small class="pre">0,26 €/ud · bolsa 600 g, 7,85 €, Makro, 1 dic</small><input type="text" class="cant" data-k="c-carnes:27" data-precio="0.26" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Gyoza de langostino"></div></li><li data-k="c-carnes:28" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:28"><span class="caja"></span><span class="texto">Gyoza de pato</span></label><small class="pre">0,33 €/ud · formato: bolsa 600 g, 9,78 €</small><input type="text" class="cant" data-k="c-carnes:28" data-precio="0.33" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Gyoza de pato"></div></li><li data-k="c-carnes:29" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:29"><span class="caja"></span><span class="texto">Gyoza de pollo black fungus</span></label><small class="pre">0,19 €/ud · formato: bolsa 600 g, 5,84 €</small><input type="text" class="cant" data-k="c-carnes:29" data-precio="0.19" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Gyoza de pollo black fungus"></div></li><li data-k="c-carnes:30" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:30"><span class="caja"></span><span class="texto">Gyoza de vegetales</span></label><small class="pre">0,26 €/ud · bolsa 600 g, 7,75 €, Makro, 1 dic</small><input type="text" class="cant" data-k="c-carnes:30" data-precio="0.26" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Gyoza de vegetales"></div></li><li data-k="c-carnes:31" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-carnes:31"><span class="caja"></span><span class="texto">Gyoza de cabrito lechal</span></label><small class="pre">0,16 €/ud · formato: paquete 2 kg, 15,71 € (pendiente de confirmar)</small><input type="text" class="cant" data-k="c-carnes:31" data-precio="0.16" data-uni="ud" placeholder="Cant." inputmode="text" aria-label="Cantidad de Gyoza de cabrito lechal"></div></li></ul><button type="button" class="anadir">Añadir preparación</button></section>
 <section class="cgrupo" data-grupo="c-lacteos"><div class="cab"><h2>Quesos y lácteos</h2><span class="marcador" data-grupo="c-lacteos"></span></div><ul>
 <li data-k="c-lacteos:0" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-lacteos:0"><span class="caja"></span><span class="texto">Queso Brie</span></label><small class="pre">10,54 €/kg · formato: 5,27 caja 500 g</small><input type="text" class="cant" data-k="c-lacteos:0" data-precio="10.54" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Queso Brie"></div></li>
 <li data-k="c-lacteos:1" class="compra"><div class="fila-c"><label class="chk"><input type="checkbox" class="cc" data-k="c-lacteos:1"><span class="caja"></span><span class="texto">Queso de vaca</span></label><small class="pre">8,05 €/kg · formato: 8,05 tarrina 1 kg rulo</small><input type="text" class="cant" data-k="c-lacteos:1" data-precio="8.05" data-uni="kg" placeholder="Cant." inputmode="text" aria-label="Cantidad de Queso de vaca"></div></li>
@@ -3711,9 +3788,287 @@
 </script>
 <script>
 (function(){
+  var CLAVE_V = 'kaleta:ventas:v2';
+  var PLATOS = [{"id": "p0", "n": "Corte de hojaldre con crema de payoyo", "pvp": 6.0, "c": 0.45}, {"id": "p1", "n": "Montadito de presa ibérica y brie", "pvp": 5.5, "c": 1.38}, {"id": "p2", "n": "Magret de pato", "pvp": 6.0, "c": 1.23}, {"id": "p3", "n": "Foie con compota de manzana", "pvp": 6.0, "c": 2.74}, {"id": "p4", "n": "Anchoa del Cantábrico en mariposa", "pvp": 8.0, "c": 2.24}, {"id": "p5", "n": "Gilda de anchoa o de boquerón", "pvp": 2.5, "c": 0.76}, {"id": "p6", "n": "Cazuelita de morcilla de Burgos", "pvp": 12.0, "c": 0.97}, {"id": "p7", "n": "Cazuelita de oreja", "pvp": 12.0, "c": 1.1}, {"id": "p8", "n": "Tabla de quesos", "pvp": 16.0, "c": 6.01}, {"id": "p9", "n": "Media tabla de quesos", "pvp": 8.0, "c": 3.01}, {"id": "p10", "n": "Milhojas de patata con pulled pork", "pvp": 4.0, "c": 2.52}, {"id": "p11", "n": "Pulpo a la plancha", "pvp": 24.0, "c": 7.82}, {"id": "p12", "n": "Corazones de alcachofa con atún rojo", "pvp": 19.0, "c": 9.17}, {"id": "p13", "n": "Helado frito de pistacho", "pvp": 7.0, "c": 0.96}, {"id": "p14", "n": "Mousse de mokaccino", "pvp": 7.0, "c": 0.73}, {"id": "p15", "n": "Bao negro de pulled pork", "pvp": 8.0, "c": 2.04}, {"id": "p16", "n": "Brie crocante con jalea de mango", "pvp": 5.0, "c": 0.75}, {"id": "p17", "n": "Buñuelos de bacalao", "pvp": 12.5, "c": 4.58}, {"id": "p18", "n": "Cazuelita de hummus de boniato", "pvp": 8.0, "c": 0.82}, {"id": "p19", "n": "Tataki crujiente de atún rojo", "pvp": 24.0, "c": 5.46}, {"id": "p20s0", "n": "Croquetas 6 · cecina o pollo", "pvp": 12.0, "c": 3.0}, {"id": "p20s1", "n": "Croquetas 6 · boletus y trufa", "pvp": 12.0, "c": 3.9}, {"id": "p20s2", "n": "Croquetas 6 · chuleta", "pvp": 12.0, "c": 4.26}, {"id": "p20s3", "n": "Croquetas 6 · gambón", "pvp": 12.0, "c": 4.32}, {"id": "p21s0", "n": "Croquetas 3 · cecina o pollo", "pvp": 7.0, "c": 1.5}, {"id": "p21s1", "n": "Croquetas 3 · boletus y trufa", "pvp": 7.0, "c": 1.95}, {"id": "p21s2", "n": "Croquetas 3 · chuleta", "pvp": 7.0, "c": 2.13}, {"id": "p21s3", "n": "Croquetas 3 · gambón", "pvp": 7.0, "c": 2.16}, {"id": "p22s0", "n": "Gyozas 6 · cabrito", "pvp": 14.0, "c": 0.94}, {"id": "p22s1", "n": "Gyozas 6 · pollo black fungus", "pvp": 14.0, "c": 1.14}, {"id": "p22s2", "n": "Gyozas 6 · vegetales", "pvp": 14.0, "c": 1.26}, {"id": "p22s3", "n": "Gyozas 6 · langostino", "pvp": 14.0, "c": 1.56}, {"id": "p22s4", "n": "Gyozas 6 · pato", "pvp": 14.0, "c": 1.98}, {"id": "p23", "n": "Atún tartar con wasabi", "pvp": 14.0, "c": 3.19}, {"id": "p24", "n": "Atún tartar con trufa", "pvp": 14.0, "c": 3.23}, {"id": "p25", "n": "Atún tartar con foie", "pvp": 14.0, "c": 4.97}, {"id": "p26", "n": "Tosta de ventresca curada", "pvp": 10.0, "c": 2.86}, {"id": "p27", "n": "Paté de ventresca", "pvp": 5.0, "c": 1.97}, {"id": "p28", "n": "Helado frito de chocolate", "pvp": 7.0, "c": 0.99}];
+  var INICIAL = {"semana":"","uds":{},"otros":[{"n":"","pvp":"","c":"","u":""},{"n":"","pvp":"","c":"","u":""},{"n":"","pvp":"","c":"","u":""}]};
+  function eur(x){ return (Math.round(x*100)/100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €'; }
+  function n(v){ v = String(v==null?'':v).replace(',', '.').trim(); var x = parseFloat(v); return isNaN(x) ? 0 : x; }
+  function leer(){ try { var d = JSON.parse(localStorage.getItem(CLAVE_V) || 'null'); if (d && d.uds) return d; } catch(e){} return JSON.parse(JSON.stringify(INICIAL)); }
+  function guardar(){ try { localStorage.setItem(CLAVE_V, JSON.stringify(D)); } catch(e){} }
+  var D = leer();
+  while (D.otros.length < 3) D.otros.push({n:'',pvp:'',c:'',u:''});
+  var lista = document.getElementById('vLista'), otros = document.getElementById('vOtros');
+  function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+  function pintarFilas(){
+    lista.innerHTML = PLATOS.map(function(p){
+      var u = D.uds[p.id] || '';
+      return '<div class="vfila"><div class="vn">' + esc(p.n) + '<small>PVP ' + eur(p.pvp) + ' · coste ' + eur(p.c) + '</small></div><input type="text" inputmode="numeric" data-v="' + p.id + '" value="' + esc(u) + '" placeholder="0" aria-label="Unidades de ' + esc(p.n) + '"></div>';
+    }).join('');
+    otros.innerHTML = D.otros.map(function(o, i){
+      return '<div class="votro"><input type="text" data-o="' + i + '" data-c="n" value="' + esc(o.n) + '" placeholder="Plato"><input type="text" inputmode="decimal" data-o="' + i + '" data-c="pvp" value="' + esc(o.pvp) + '" placeholder="PVP"><input type="text" inputmode="decimal" data-o="' + i + '" data-c="c" value="' + esc(o.c) + '" placeholder="Coste"><input type="text" inputmode="numeric" data-o="' + i + '" data-c="u" value="' + esc(o.u) + '" placeholder="Uds"></div>';
+    }).join('');
+    document.getElementById('vSemana').value = D.semana || '';
+  }
+  function calcular(){
+    var uds = 0, con = 0, coste = 0, sinPrecio = 0;
+    PLATOS.forEach(function(p){ var u = n(D.uds[p.id]); uds += u; con += u * p.pvp; coste += u * p.c; });
+    D.otros.forEach(function(o){ var u = n(o.u); if (!u) return; uds += u; if (n(o.pvp) > 0){ con += u * n(o.pvp); coste += u * n(o.c); } else sinPrecio += u; });
+    var sin = con / 1.1, iva = con - sin, gana = sin - coste, fc = sin ? coste / sin * 100 : 0;
+    return {uds:uds, con:con, iva:iva, sin:sin, coste:coste, gana:gana, fc:fc, sinPrecio:sinPrecio};
+  }
+  function pintarTot(){
+    var t = calcular();
+    document.getElementById('vTot').innerHTML =
+      '<div><span>Unidades</span><span>' + t.uds + '</span></div>' +
+      '<div><span>Vendido con IVA</span><span>' + eur(t.con) + '</span></div>' +
+      '<div><span>IVA (10 %)</span><span>' + eur(t.iva) + '</span></div>' +
+      '<div><span>Vendido sin IVA</span><span>' + eur(t.sin) + '</span></div>' +
+      '<div><span>Coste de producto</span><span>' + eur(t.coste) + '</span></div>' +
+      '<div><span>Food cost</span><span>' + Math.round(t.fc) + ' %</span></div>' +
+      '<div class="g"><span>Ganancia</span><span>' + eur(t.gana) + '</span></div>' +
+      (t.sinPrecio ? '<div style="font-size:12px;opacity:.8"><span>' + t.sinPrecio + ' uds de otros platos sin PVP no cuentan</span></div>' : '');
+  }
+  document.getElementById('ventas').addEventListener('input', function(e){
+    var el = e.target;
+    if (el.id === 'vSemana') D.semana = el.value;
+    else if (el.dataset.v){ if (el.value.trim() === '') delete D.uds[el.dataset.v]; else D.uds[el.dataset.v] = el.value.trim(); }
+    else if (el.dataset.o){ D.otros[+el.dataset.o][el.dataset.c] = el.value; }
+    else return;
+    guardar(); pintarTot();
+  });
+  document.getElementById('vBorrar').addEventListener('click', function(){
+    window.kalPregunta('Se borran las unidades y la semana. Los precios no se tocan. Sigo?', function(){
+      D = {semana:'', uds:{}, otros:[{n:'',pvp:'',c:'',u:''},{n:'',pvp:'',c:'',u:''},{n:'',pvp:'',c:'',u:''}]};
+      guardar(); pintarFilas(); pintarTot();
+    });
+  });
+  document.getElementById('vCopiar').addEventListener('click', function(){
+    var t = calcular(), l = ['KALETA · VENTAS · ' + (D.semana || 'sin semana'), ''];
+    PLATOS.forEach(function(p){ var u = n(D.uds[p.id]); if (u) l.push(p.n + ': ' + u + ' uds · ' + eur(u * p.pvp)); });
+    D.otros.forEach(function(o){ var u = n(o.u); if (u && o.n) l.push(o.n + ': ' + u + ' uds' + (n(o.pvp) ? ' · ' + eur(u * n(o.pvp)) : ' · sin PVP')); });
+    l.push('', 'Unidades: ' + t.uds, 'Vendido con IVA: ' + eur(t.con), 'IVA: ' + eur(t.iva), 'Vendido sin IVA: ' + eur(t.sin), 'Coste de producto: ' + eur(t.coste), 'Food cost: ' + Math.round(t.fc) + ' %', 'Ganancia: ' + eur(t.gana));
+    var txt = l.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ window.kalAviso('Resumen copiado.'); }, function(){ window.kalAviso(txt); });
+    else window.kalAviso(txt);
+  });
+  pintarFilas(); pintarTot();
+})();
+</script>
+<script>
+(function(){
+  var CLAVE_R = 'kaleta:recetas:v1';
+  var UNI = { kg:{c:'g', f:0.001}, L:{c:'ml', f:0.001}, ud:{c:'ud', f:1}, huevo:{c:'ud', f:1}, anchoa:{c:'ud', f:1} };
+  function eur(x){ return (Math.round(x*100)/100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €'; }
+  function n(v){ v = String(v==null?'':v).replace(',', '.').trim(); var x = parseFloat(v); return isNaN(x) ? 0 : x; }
+  function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+  function leer(){ try { var d = JSON.parse(localStorage.getItem(CLAVE_R) || '[]'); return Array.isArray(d) ? d : []; } catch(e){ return []; } }
+  function guardarTodo(lista){ try { localStorage.setItem(CLAVE_R, JSON.stringify(lista)); } catch(e){} }
+  // Insumos: se leen de Compras, asi siempre llevan el precio de Compras
+  var INS = {}, GRUPOS = [];
+  document.querySelectorAll('#compras section.cgrupo').forEach(function(sec){
+    var g = { t: (sec.querySelector('h2')||{}).textContent || '', items: [] };
+    sec.querySelectorAll('li.compra').forEach(function(li){
+      var k = li.dataset.k, nom = (li.querySelector('.texto')||{}).textContent || k;
+      var cant = li.querySelector('input.cant');
+      var pr = cant && cant.dataset.precio ? parseFloat(cant.dataset.precio) : null;
+      var u = cant && cant.dataset.uni ? cant.dataset.uni : null;
+      INS[k] = { n: nom, p: pr, u: u };
+      g.items.push(k);
+    });
+    if (g.items.length) GRUPOS.push(g);
+  });
+  // coste de una linea
+  function linea(l){
+    var i = l.k && l.k !== 'otro' ? INS[l.k] : null;
+    var nom = i ? i.n : (l.nom || 'Otro');
+    var u = i && i.u ? i.u : (l.u || 'kg');
+    var pr = i && i.p != null ? i.p : (l.pm !== '' && l.pm != null ? n(l.pm) : null);
+    var un = UNI[u] || UNI.ud;
+    var q = n(l.q), m = Math.min(n(l.m), 95);
+    var coste = pr == null ? null : q * un.f * pr / (1 - m/100);
+    return { nom: nom, u: u, uc: un.c, pr: pr, q: q, m: m, coste: coste, manual: !(i && i.p != null) };
+  }
+  function totales(r){
+    var tot = 0, falta = 0;
+    (r.lin||[]).forEach(function(l){ var x = linea(l); if (!l.k) return; if (x.coste == null){ if (x.q) falta++; } else tot += x.coste; });
+    var rac = Math.max(n(r.rac) || 1, 1), porRac = tot / rac, pvp = n(r.pvp), base = pvp / 1.1;
+    var fc = base ? porRac / base * 100 : null;
+    return { tot: tot, rac: rac, porRac: porRac, pvp: pvp, base: base, fc: fc, gana: base ? base - porRac : null, falta: falta };
+  }
+  function color(fc){ return fc == null ? '' : (fc <= 30 ? 'fcv' : (fc <= 40 ? 'fca' : 'fcr')); }
+  // Lista en Recetario
+  var sec = document.getElementById('mis-recetas'), caja = document.getElementById('misLista');
+  function pintarLista(){
+    var L = leer();
+    sec.hidden = L.length === 0;
+    caja.innerHTML = L.map(function(r, idx){
+      var t = totales(r);
+      var filas = (r.lin||[]).filter(function(l){ return l.k; }).map(function(l){
+        var x = linea(l);
+        return '<tr><td>' + esc(x.nom) + (x.m ? ' <small>(merma ' + x.m + ' %)</small>' : '') + '</td><td class="n">' + esc(l.q || '') + ' ' + x.uc + '</td><td class="n">' + (x.coste == null ? 'sin precio' : eur(x.coste)) + '</td></tr>';
+      }).join('');
+      var sub = r.rac + ' raciones · coste total ' + eur(t.tot) + ' · por ración ' + eur(t.porRac);
+      if (t.pvp) sub += ' · PVP ' + eur(t.pvp) + ' · food cost <b class="' + color(t.fc) + '">' + Math.round(t.fc) + ' %</b> · gana ' + eur(t.gana);
+      if (t.falta) sub += ' · <b class="fcr">' + t.falta + ' ingrediente(s) sin precio</b>';
+      return '<details class="ficha" data-b="' + esc((r.nom||'').toLowerCase()) + '"><summary><span class="cod">+</span><span class="nom">' + esc(r.nom || 'Sin nombre') + '</span></summary>' +
+        '<p class="sub">' + sub + '</p><h3>Ingredientes</h3><table><tbody>' + filas + '</tbody></table>' +
+        (r.nota ? '<h3>Nota</h3><div class="lineas"><p>' + esc(r.nota) + '</p></div>' : '') +
+        '<div class="mr-acc"><button type="button" data-ed="' + idx + '">Editar</button><button type="button" class="b" data-bo="' + idx + '">Borrar</button></div></details>';
+    }).join('');
+  }
+  caja.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.ed != null) abrir(+b.dataset.ed);
+    if (b.dataset.bo != null){
+      var L = leer(), i = +b.dataset.bo;
+      window.kalPregunta('Borrar la receta "' + (L[i].nom || '') + '"?', function(){ L.splice(i, 1); guardarTodo(L); pintarLista(); });
+    }
+  });
+  // Editor
+  var ed = document.getElementById('rEd'), R = null, idxEd = -1;
+  function opciones(sel){
+    var o = '<option value="">Elegir producto…</option>';
+    GRUPOS.forEach(function(g){
+      o += '<optgroup label="' + esc(g.t) + '">' + g.items.map(function(k){
+        var i = INS[k], pr = i.p != null ? ' · ' + eur(i.p) + '/' + i.u : ' · sin precio';
+        return '<option value="' + k + '"' + (k === sel ? ' selected' : '') + '>' + esc(i.n + pr) + '</option>';
+      }).join('') + '</optgroup>';
+    });
+    o += '<option value="otro"' + (sel === 'otro' ? ' selected' : '') + '>Otro producto (escribir a mano)</option>';
+    return o;
+  }
+  function sinTilde(t){ return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function resultados(q){
+    q = sinTilde(q.trim());
+    if (!q) return '<p class="rayuda">Escribe para buscar. Ej: atún, nata, pan.</p>';
+    var r = [];
+    GRUPOS.forEach(function(g){ g.items.forEach(function(k){ if (sinTilde(INS[k].n).indexOf(q) >= 0) r.push(k); }); });
+    var h = r.slice(0, 12).map(function(k){
+      var i = INS[k];
+      return '<button type="button" class="rop" data-pick="' + k + '">' + esc(i.n) + '<small>' + (i.p != null ? eur(i.p) + '/' + i.u : 'sin precio') + '</small></button>';
+    }).join('');
+    if (!r.length) h = '<p class="rayuda">No está en Compras.</p>';
+    return h + '<button type="button" class="rop otro" data-pick="otro">Otro producto (escribir a mano)</button>';
+  }
+  function htmlLinea(l, j){
+    var x = linea(l), i = l.k && l.k !== 'otro' ? INS[l.k] : null;
+    var h = '<div class="lin" data-j="' + j + '">';
+    if (!l.k){
+      h += '<input type="search" data-f="busca" placeholder="Buscar ingrediente" autocomplete="off"><div class="rres">' + resultados('') + '</div></div>';
+      return h;
+    }
+    h += '<div class="elegido"><span>' + esc(l.k === 'otro' ? 'Otro producto' : (i.n + (i.p != null ? ' · ' + eur(i.p) + '/' + i.u : ' · sin precio'))) + '</span><button type="button" class="cambiar" data-cambiar="' + j + '">Cambiar</button></div>';
+    if (l.k === 'otro') h += '<input type="text" data-f="nom" value="' + esc(l.nom) + '" placeholder="Nombre del producto">';
+    if (l.k && x.manual){
+      h += '<div class="dos"><label class="c">Precio sin IVA<input type="text" inputmode="decimal" data-f="pm" value="' + esc(l.pm) + '" placeholder="€"></label>' +
+        '<label class="c">Por<select data-f="u"><option value="kg"' + (x.u==='kg'?' selected':'') + '>kg</option><option value="L"' + (x.u==='L'?' selected':'') + '>litro</option><option value="ud"' + (x.u==='ud'?' selected':'') + '>unidad</option></select></label></div>';
+    }
+    h += '<div class="tres"><label>Cantidad (' + x.uc + ')<input type="text" inputmode="decimal" data-f="q" value="' + esc(l.q) + '" placeholder="0"></label>' +
+      '<label>Merma %<input type="text" inputmode="decimal" data-f="m" value="' + esc(l.m) + '" placeholder="0"></label><span></span></div>' +
+      '<div class="res"><button type="button" class="quitar" data-quitar="' + j + '">Quitar</button><b class="lc">' + (l.k ? (x.coste == null ? 'sin precio' : eur(x.coste)) : '') + '</b></div></div>';
+    return h;
+  }
+  function pintarEd(){
+    ed.innerHTML = '<h2>' + (idxEd < 0 ? 'Nueva receta' : 'Editar receta') + '</h2>' +
+      '<label class="c">Nombre<input type="text" data-r="nom" value="' + esc(R.nom) + '" placeholder="Ej: Ensalada de tomate"></label>' +
+      '<div class="dos"><label class="c">Raciones que salen<input type="text" inputmode="numeric" data-r="rac" value="' + esc(R.rac) + '"></label>' +
+      '<label class="c">PVP con IVA (opcional)<input type="text" inputmode="decimal" data-r="pvp" value="' + esc(R.pvp) + '" placeholder="€"></label></div>' +
+      '<div id="rLin">' + R.lin.map(htmlLinea).join('') + '</div>' +
+      '<button type="button" class="mas" id="rMas">+ Añadir ingrediente</button>' +
+      '<label class="c">Nota (opcional)<input type="text" data-r="nota" value="' + esc(R.nota) + '"></label>' +
+      '<div class="tot" id="rTot"></div>';
+    pintarTot();
+  }
+  function pintarTot(){
+    var t = totales(R);
+    var h = '<div class="fl"><span>Coste total</span><span>' + eur(t.tot) + '</span></div>' +
+      '<div class="fl g"><span>Coste por ración</span><span>' + eur(t.porRac) + '</span></div>';
+    if (t.pvp) h += '<div class="fl"><span>Food cost · gana por ración</span><span>' + Math.round(t.fc) + ' % · ' + eur(t.gana) + '</span></div>';
+    if (t.falta) h += '<div class="fl"><span>' + t.falta + ' ingrediente(s) sin precio, no cuentan</span></div>';
+    h += '<div class="bt"><button type="button" id="rCancelar">Cancelar</button><button type="button" class="si" id="rGuardar">Guardar</button></div>';
+    document.getElementById('rTot').innerHTML = h;
+  }
+  function abrir(i){
+    var L = leer(); idxEd = i;
+    R = i < 0 ? { nom:'', rac:'1', pvp:'', nota:'', lin:[{k:'', q:'', m:''}] } : JSON.parse(JSON.stringify(L[i]));
+    if (!R.lin || !R.lin.length) R.lin = [{k:'', q:'', m:''}];
+    pintarEd(); ed.hidden = false; ed.scrollTop = 0; document.body.style.overflow = 'hidden';
+  }
+  function cerrar(){ ed.hidden = true; R = null; document.body.style.overflow = ''; }
+  document.getElementById('rNueva').addEventListener('click', function(){ abrir(-1); });
+  ed.addEventListener('input', function(e){
+    var el = e.target;
+    if (el.dataset.r){ R[el.dataset.r] = el.value; pintarTot(); return; }
+    var box = el.closest('.lin'); if (!box || !el.dataset.f || el.tagName === 'SELECT') return;
+    if (el.dataset.f === 'busca'){ box.querySelector('.rres').innerHTML = resultados(el.value); return; }
+    var l = R.lin[+box.dataset.j]; l[el.dataset.f] = el.value;
+    var x = linea(l); box.querySelector('.lc').textContent = l.k ? (x.coste == null ? 'sin precio' : eur(x.coste)) : '';
+    pintarTot();
+  });
+  ed.addEventListener('change', function(e){
+    var el = e.target; if (el.tagName !== 'SELECT') return;
+    var box = el.closest('.lin'); if (!box) return;
+    var j = +box.dataset.j, l = R.lin[j]; l[el.dataset.f] = el.value;
+    if (el.dataset.f === 'k' && l.k !== 'otro'){ l.nom = ''; }
+    box.outerHTML = htmlLinea(l, j); pintarTot();
+  });
+  ed.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.pick != null){
+      var bx = b.closest('.lin'), jj = +bx.dataset.j; R.lin[jj].k = b.dataset.pick; if (b.dataset.pick !== 'otro') R.lin[jj].nom = '';
+      bx.outerHTML = htmlLinea(R.lin[jj], jj); pintarTot();
+      var q = document.querySelector('#rLin .lin[data-j="' + jj + '"] [data-f="' + (b.dataset.pick === 'otro' ? 'nom' : (INS[b.dataset.pick] && INS[b.dataset.pick].p == null ? 'pm' : 'q')) + '"]'); if (q) q.focus();
+      return;
+    }
+    if (b.dataset.cambiar != null){
+      var jc = +b.dataset.cambiar; R.lin[jc].k = ''; var bc = b.closest('.lin'); bc.outerHTML = htmlLinea(R.lin[jc], jc); pintarTot();
+      var sc = document.querySelector('#rLin .lin[data-j="' + jc + '"] [data-f="busca"]'); if (sc) sc.focus();
+      return;
+    }
+    if (b.id === 'rMas'){ R.lin.push({k:'', q:'', m:''}); document.getElementById('rLin').insertAdjacentHTML('beforeend', htmlLinea(R.lin[R.lin.length-1], R.lin.length-1)); var nb = document.querySelector('#rLin .lin:last-child [data-f="busca"]'); if (nb) nb.focus(); return; }
+    if (b.dataset.quitar != null){ R.lin.splice(+b.dataset.quitar, 1); if (!R.lin.length) R.lin.push({k:'', q:'', m:''}); document.getElementById('rLin').innerHTML = R.lin.map(htmlLinea).join(''); pintarTot(); return; }
+    if (b.id === 'rCancelar'){ cerrar(); return; }
+    if (b.id === 'rGuardar'){
+      if (!String(R.nom||'').trim()){ window.kalAviso('Ponle un nombre a la receta.'); return; }
+      R.nom = R.nom.trim(); R.lin = R.lin.filter(function(l){ return l.k; });
+      var L = leer(); if (idxEd < 0) L.push(R); else L[idxEd] = R;
+      L.sort(function(a,b){ return a.nom.localeCompare(b.nom, 'es'); });
+      guardarTodo(L); cerrar(); pintarLista();
+      return;
+    }
+  });
+  pintarLista();
+})();
+</script>
+<script>
+(function(){
+  var H = [["TATAKI ATÚN", "Tataki crujiente de atún rojo", 191, 4584.0, 4167.62, 5.46, ""], ["PULPO", "Pulpo a la plancha", 130, 3120.0, 2836.6, 7.82, ""], ["BAO NEGRO", "Bao negro de pulled pork", 254, 2032.0, 1846.58, 2.04, ""], ["PRESA Y BRIE", "Montadito de presa ibérica y brie", 353, 1941.5, 1765.0, 1.38, ""], ["CORAZONES ALCACHOFAS", "Corazones de alcachofa con atún rojo", 101, 1928.0, 1752.46, 9.17, ""], ["ATÚN TRUFA TARTAR", "Atún tartar con trufa", 128, 1792.0, 1629.44, 3.23, ""], ["FOIE Y MANZANA", "Foie con compota de manzana", 259, 1556.0, 1413.37, 2.74, ""], ["CARPACCIO", "", 61, 1464.0, 1331.02, null, "Plato de la carta anterior."], ["ANCHOA EN MARIPOSA", "Anchoa del Cantábrico en mariposa", 160, 1280.0, 1163.2, 2.24, ""], ["CORTE HOJALDRE", "Corte de hojaldre con crema de payoyo", 209, 1254.0, 1139.05, 0.45, ""], ["MORCILLA", "Cazuelita de morcilla de Burgos", 98, 1176.0, 1069.18, 0.97, ""], ["HELADO CHOCOLATE", "Helado frito de chocolate", 148, 1036.0, 941.28, 0.99, "Dudoso: Angel cree que son menos. Posible cruce con pistacho."], ["LANGOSTINOS GYOZAS", "Gyozas del día, ración de 6", 69, 966.0, 878.37, 1.56, "Sabor langostino."], ["ATÚN WASABI TARTAR", "Atún tartar con wasabi", 63, 882.0, 801.99, 3.19, ""], ["MAGRET PATO", "Magret de pato", 121, 726.0, 659.45, 1.23, ""], ["JAMÓN 100% IBÉRICO", "Jamón 100 % ibérico", 39, 702.0, 638.04, 6.8, "Coste 6,80 € por unidad, dado por Angel."], ["TOSTA VENTRESCA", "Tosta de ventresca curada", 68, 680.0, 618.12, 2.86, ""], ["1/2 CROQUETAS", "Croquetas del día, media ración de 3", 126, 678.0, 616.75, 2.16, "Sabor sin detallar: coste del más caro."], ["HIGOS", "", 108, 648.0, 588.6, null, "Sin ficha de coste."], ["TABLA DE QUESOS", "Tabla de quesos", 39, 624.0, 567.45, 6.01, ""], ["QUESO FRITO", "Brie crocante con jalea de mango", 124, 620.0, 564.2, 0.75, ""], ["CECINA CROQUETAS", "Croquetas del día, ración de 6", 51, 614.0, 558.23, 3.0, "Sabor cecina."], ["GAMBÓN CROQUETAS", "Croquetas del día, ración de 6", 44, 530.0, 481.86, 4.32, "Sabor gambón."], ["PATÉ VENTRESCA", "Paté de ventresca", 104, 522.0, 475.0, 1.97, ""], ["MOUSSE DE MOKACCINO", "Mousse de mokaccino", 69, 483.0, 438.84, 0.73, ""], ["PATO GYOZAS", "Gyozas del día, ración de 6", 32, 448.0, 407.36, 1.98, "Sabor pato."], ["VEGETALES GYOZAS", "Gyozas del día, ración de 6", 28, 392.0, 356.44, 1.26, "Sabor vegetales."], ["1/2 TABLA QUESOS", "Media tabla de quesos", 48, 386.0, 350.78, 3.01, ""], ["HUMMUS", "Cazuelita de hummus de boniato", 56, 336.0, 305.2, 0.82, "En el TPV a 6 €, en carta a 8 €."], ["ROMPE COLCHÓN CEVICHE", "", 15, 330.0, 300.0, null, "Plato de la carta anterior."], ["ATÚN FOIE TARTAR", "Atún tartar con foie", 23, 322.0, 292.79, 4.97, ""], ["GILDA DE ANCHOA", "Gilda de anchoa o de boquerón", 127, 317.5, 288.29, 0.76, ""], ["CHULETA Y PANKO CROQUETAS", "Croquetas del día, ración de 6", 26, 316.0, 287.3, 4.26, "Sabor chuleta."], ["CAQUI CARAMELIZADO", "", 39, 312.0, 283.53, null, "Sin ficha de coste."], ["CERDO GYOZAS", "", 15, 210.0, 190.95, null, "Sabor sin coste en la ficha de gyozas."], ["BUÑUELOS BACALAO", "Buñuelos de bacalao", 16, 204.5, 185.87, 4.58, ""], ["UNIDAD ALCACHOFA", "", 28, 196.0, 178.08, null, "Unidad suelta, sin ficha de coste."], ["POLLO Y SETAS GYOZAS", "Gyozas del día, ración de 6", 13, 182.0, 165.49, 1.14, "Sabor pollo black fungus."], ["GILDA DE BOQUERÓN", "Gilda de anchoa o de boquerón", 66, 165.0, 149.82, 0.76, ""], ["BOLETUS CROQUETAS", "Croquetas del día, ración de 6", 13, 156.0, 141.83, 3.9, "Sabor boletus y trufa."], ["COULANT", "", 25, 125.0, 113.75, null, "Sin ficha de coste."], ["RABO DE TORO CROQUETAS", "", 9, 108.0, 98.19, null, "Sabor sin coste en la ficha de croquetas."], ["MILHOJAS CON MELOSAS", "", 14, 94.0, 85.45, null, "Distinta de la milhojas con pulled: sin coste."], ["HELADO PISTACHO", "Helado frito de pistacho", 12, 84.0, 76.32, 0.96, "Dudoso: Angel cree que son más. Posible cruce con chocolate."], ["JAMÓN CROQUETAS", "", 7, 84.0, 76.37, null, "Sabor sin coste en la ficha de croquetas."], ["CANASTAS CEVICHE", "", 4, 72.0, 65.44, null, "Plato de la carta anterior."], ["PAN EXTRA", "", 45, 67.5, 61.2, null, "Pan extra, sin ficha."], ["OREJA", "Cazuelita de oreja", 9, 54.0, 49.05, 1.1, "En el TPV a 6 €, en carta a 12 €."], ["QUESO CROQUETAS", "", 3, 36.0, 32.73, null, "Sabor sin coste en la ficha de croquetas."], ["CARNES MELOSAS", "", 1, 5.5, 5.0, null, "Plato de la carta anterior."]];
+  function eur(x){ return (Math.round(x*100)/100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €'; }
+  function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  var uds=0, con=0, sin=0, sinC=0, coste=0, sinCoste=0;
+  H.forEach(function(r){ uds += r[2]; con += r[3]; sin += r[4]; if (r[5] != null){ sinC += r[4]; coste += r[2]*r[5]; } else sinCoste += r[3]; });
+  document.getElementById('hTot').innerHTML =
+    '<div><span>Unidades</span><span>' + uds.toLocaleString('es-ES') + '</span></div>' +
+    '<div><span>Vendido con IVA</span><span>' + eur(con) + '</span></div>' +
+    '<div><span>IVA</span><span>' + eur(con - sin) + '</span></div>' +
+    '<div><span>Vendido sin IVA</span><span>' + eur(sin) + '</span></div>' +
+    '<div><span>Coste de producto</span><span>' + eur(coste) + '</span></div>' +
+    '<div><span>Food cost</span><span>' + Math.round(coste / sinC * 100) + ' %</span></div>' +
+    '<div class="g"><span>Ganancia</span><span>' + eur(sinC - coste) + '</span></div>' +
+    '<div style="font-size:12px;opacity:.8"><span>' + eur(sinCoste) + ' con IVA de platos sin ficha de coste no entran en coste ni ganancia</span></div>';
+  document.getElementById('hLista').innerHTML = H.map(function(r){
+    var d = r[6].indexOf('Dudoso') === 0;
+    var l2 = r[2] + ' uds · ' + eur(r[3]) + ' con IVA · media ' + eur(r[3]/r[2]);
+    var l3 = r[5] != null ? 'coste ' + eur(r[2]*r[5]) + ' · gana ' + eur(r[4] - r[2]*r[5]) + ' · food cost ' + Math.round(r[2]*r[5]/r[4]*100) + ' %' : 'sin ficha de coste';
+    return '<div class="hfila' + (d ? ' duda' : '') + '"><div class="a"><span>' + esc(r[0]) + '</span><b>' + eur(r[3]) + '</b></div><small>' + l2 + '</small><small>' + l3 + (r[1] ? ' · ' + esc(r[1]) : '') + '</small>' + (r[6] ? '<small class="nt">' + esc(r[6]) + '</small>' : '') + '</div>';
+  }).join('');
+})();
+</script>
+<script>
+(function(){
   var URL_SUPA = "https://zdvjvypkgmkipnwbcbnw.supabase.co";
   var KEY_SUPA = "sb_publishable_p8CEgQ4HxtODXMIhEbB-og_msKitAUu";
-  var CLAVES = ["kaleta:mep:v3","kaleta:compras:v1","kaleta:movidas:v1","kaleta:edit:v1"];
+  var CLAVES = ["kaleta:mep:v3","kaleta:compras:v1","kaleta:movidas:v1","kaleta:edit:v1","kaleta:ventas:v2","kaleta:recetas:v1"];
   var cab = { "apikey": KEY_SUPA, "Authorization": "Bearer " + KEY_SUPA, "Content-Type": "application/json" };
   var ultimoToque = 0, sellos = {}, parado = false;
 
