@@ -11,23 +11,24 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="KOMAND">
-<meta name="theme-color" content="#0F262B">
+<meta name="theme-color" content="#F4F4F4">
 
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --papel:#E7EBE7; --alto:#F3F6F2; --tinta:#0F262B; --suave:#4E6367;
-    --mar:#1C6875; --brasa:#8E3320; --linea:#BFCAC3; --hecho:#7E8F84;
+    --papel:#F4F4F4; --alto:#FFFFFF; --tinta:#1A1A1A; --suave:#5A5A5A;
+    --mar:#2A8C84; --brasa:#8E3320; --linea:#D6D6D6; --hecho:#8A8A8A;
     color-scheme:light;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html{background:#E7EBE7}
+  html{background:#F4F4F4}
   html,body{margin:0;padding:0}
-  body{background:#E7EBE7;color:#0F262B;
+  body{background:#F4F4F4;color:#1A1A1A;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     font-size:17px;line-height:1.3;padding-bottom:92px}
-  .wrap{max-width:620px;margin:0 auto;padding:0 16px;background:#E7EBE7}
+  .wrap{max-width:620px;margin:0 auto;padding:0 16px;background:#F4F4F4}
 
-  header.top{position:sticky;top:0;z-index:20;background:#E7EBE7;border-bottom:1px solid var(--linea)}
+  header.top{position:sticky;top:0;z-index:20;background:#F4F4F4;border-bottom:1px solid var(--linea)}
   .marca{display:flex;align-items:baseline;justify-content:space-between;padding:12px 0 8px}
   .marca h1{margin:0;font-size:15px;font-weight:600;letter-spacing:.14em}
   .marca span{font-size:13px;color:var(--suave)}
@@ -37,7 +38,7 @@
     background:transparent;border:0;padding:11px 6px;cursor:pointer}
   body.v-hoy .pestanas button[data-v="hoy"],
   body.v-todo .pestanas button[data-v="todo"],
-  body.v-arch .pestanas button[data-v="arch"]{background:#0F262B;color:var(--alto)}
+  body.v-arch .pestanas button[data-v="arch"]{background:#2A8C84;color:#FFFFFF}
 
   .resumen{display:flex;align-items:flex-end;gap:10px;padding:10px 0 6px}
   .resumen b{font-size:34px;font-weight:700;line-height:.9;font-variant-numeric:tabular-nums}
@@ -51,13 +52,13 @@
   body:not(.v-hoy) .campos{display:none}
   .campo{flex:1;display:flex;flex-direction:column;gap:5px}
   .campo label{font-size:12px;color:var(--suave)}
-  .campo input{font:inherit;font-size:16px;color:#0F262B;background:var(--alto);
+  .campo input{font:inherit;font-size:16px;color:#1A1A1A;background:var(--alto);
     border:1px solid var(--linea);border-radius:3px;padding:9px 10px;width:100%}
 
   .barra{display:flex;gap:8px;padding:12px 0 2px;flex-wrap:wrap}
-  .barra button{font:inherit;font-size:14px;color:#0F262B;background:transparent;
+  .barra button{font:inherit;font-size:14px;color:#1A1A1A;background:transparent;
     border:1px solid var(--linea);border-radius:999px;padding:8px 14px;cursor:pointer}
-  .barra button[aria-pressed="true"]{background:#0F262B;color:var(--alto);border-color:#0F262B}
+  .barra button[aria-pressed="true"]{background:#1A1A1A;color:var(--alto);border-color:#1A1A1A}
   body:not(.v-hoy) #ocultar{display:none}
   body.v-hoy #editar{display:none}
 
@@ -83,10 +84,10 @@
   .fila{display:none;align-items:center;gap:12px;min-height:54px;padding:8px 2px;cursor:pointer;position:relative}
   .fila input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
   .texto{flex:1}
-  .caja{flex:0 0 auto;width:26px;height:26px;border:2px solid #0F262B;border-radius:4px;position:relative;background:transparent}
+  .caja{flex:0 0 auto;width:26px;height:26px;border:2px solid #1A1A1A;border-radius:4px;position:relative;background:transparent}
   .caja::after{content:"";position:absolute;left:7px;top:2px;width:8px;height:14px;
-    border:solid #F3F6F2;border-width:0 3px 3px 0;transform:rotate(45deg) scale(.5);opacity:0}
-  .fila input:checked ~ .caja{background:#0F262B}
+    border:solid #FFFFFF;border-width:0 3px 3px 0;transform:rotate(45deg) scale(.5);opacity:0}
+  .fila input:checked ~ .caja{background:#1A1A1A}
   .fila input:checked ~ .caja::after{opacity:1;transform:rotate(45deg) scale(1)}
   .caja.mas{border-color:var(--mar)}
   .caja.mas::before{content:"";position:absolute;left:10px;top:4px;width:2px;height:14px;background:var(--mar)}
@@ -96,7 +97,7 @@
   .f-hecha input:checked ~ .texto{color:var(--hecho);text-decoration:line-through;text-decoration-thickness:1px}
   .f-hoy input:checked ~ .texto{color:var(--mar)}
 
-  .sw{flex:0 0 auto;width:44px;height:26px;border-radius:999px;background:#C3CDC6;position:relative}
+  .sw{flex:0 0 auto;width:44px;height:26px;border-radius:999px;background:#D0D0D0;position:relative}
   .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
     background:var(--alto);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .12s}
   .f-off input:checked ~ .sw{background:var(--mar)}
@@ -129,25 +130,25 @@
   #compras .fila-c{ display:flex; align-items:center; gap:10px; min-height:52px; padding:6px 2px; }
   #compras .chk{ flex:1; display:flex; align-items:center; gap:12px; cursor:pointer; position:relative; }
   #compras .chk input{ position:absolute; opacity:0; width:1px; height:1px; }
-  #compras .caja{ flex:0 0 auto; width:26px; height:26px; border:2px solid #0F262B; border-radius:4px; position:relative; }
-  #compras .chk input:checked ~ .caja{ background:#0F262B; }
+  #compras .caja{ flex:0 0 auto; width:26px; height:26px; border:2px solid #1A1A1A; border-radius:4px; position:relative; }
+  #compras .chk input:checked ~ .caja{ background:#1A1A1A; }
   #compras .chk input:checked ~ .caja::after{ content:""; position:absolute; left:7px; top:2px; width:8px; height:14px;
-    border:solid #F3F6F2; border-width:0 3px 3px 0; transform:rotate(45deg); }
+    border:solid #FFFFFF; border-width:0 3px 3px 0; transform:rotate(45deg); }
   #compras .chk input:checked ~ .texto{ color:var(--mar); font-weight:600; }
-  #compras .cant{ width:96px; font:inherit; font-size:16px; color:#0F262B; background:var(--alto);
+  #compras .cant{ width:96px; font:inherit; font-size:16px; color:#1A1A1A; background:var(--alto);
     border:1px solid var(--linea); border-radius:3px; padding:8px 10px; }
   #compras .cant:focus{ outline:2px solid var(--mar); outline-offset:1px; }
   body.v-compras .pie p{ display:none; }
 
   body.v-compras #pdfc{ display:inline-block; }
   body.v-compras #limpiar{ display:none; }
-  #pdfc{ display:none; font:inherit; font-size:14px; color:#F3F6F2; background:#8E3320;
+  #pdfc{ display:none; font:inherit; font-size:14px; color:#FFFFFF; background:#8E3320;
     border:1px solid #8E3320; border-radius:999px; padding:8px 14px; cursor:pointer; }
 
-  body.v-compras{ background:#E7EBE7 !important; color:#0F262B !important; }
-  body.v-compras #compras{ display:block !important; min-height:70vh; background:#E7EBE7; }
-  body.v-compras .wrap{ background:#E7EBE7; }
-  body.v-compras header.top{ background:#E7EBE7; }
+  body.v-compras{ background:#F4F4F4 !important; color:#1A1A1A !important; }
+  body.v-compras #compras{ display:block !important; min-height:70vh; background:#F4F4F4; }
+  body.v-compras .wrap{ background:#F4F4F4; }
+  body.v-compras header.top{ background:#F4F4F4; }
 
   #imprimible{ display:none; }
   @media print{
@@ -160,55 +161,55 @@
     #imprimible .l span:last-child{ font-weight:600; }
   }
 
-  #hoja{ display:none; position:fixed; inset:0; z-index:50; background:#F3F6F2; overflow:auto;
+  #hoja{ display:none; position:fixed; inset:0; z-index:50; background:#FFFFFF; overflow:auto;
     padding:16px 16px 110px; }
   #hoja.abierta{ display:block; }
   #hoja h1{ font-size:20px; margin:0 0 2px; }
-  #hoja .fecha{ font-size:14px; color:#4E6367; margin:0 0 16px; }
-  #hoja h2{ font-size:15px; margin:18px 0 4px; border-bottom:1px solid #BFCAC3; padding-bottom:3px; }
+  #hoja .fecha{ font-size:14px; color:#5A5A5A; margin:0 0 16px; }
+  #hoja h2{ font-size:15px; margin:18px 0 4px; border-bottom:1px solid #D6D6D6; padding-bottom:3px; }
   #hoja .l{ display:flex; justify-content:space-between; gap:12px; padding:5px 0; font-size:16px; }
   #hoja .l b{ font-weight:600; }
-  #hoja .acc{ position:fixed; left:0; right:0; bottom:0; background:#E7EBE7; border-top:1px solid #BFCAC3;
+  #hoja .acc{ position:fixed; left:0; right:0; bottom:0; background:#F4F4F4; border-top:1px solid #D6D6D6;
     padding:10px 16px calc(10px + env(safe-area-inset-bottom)); display:flex; gap:8px; }
   #hoja .acc button{ flex:1; font:inherit; font-size:15px; padding:11px 8px; border-radius:999px;
-    border:1px solid #1C6875; background:#1C6875; color:#F3F6F2; cursor:pointer; }
-  #hoja .acc button.sec{ background:transparent; color:#0F262B; border-color:#BFCAC3; }
+    border:1px solid #2A8C84; background:#2A8C84; color:#FFFFFF; cursor:pointer; }
+  #hoja .acc button.sec{ background:transparent; color:#1A1A1A; border-color:#D6D6D6; }
   #hoja .nota{ font-size:13px; color:#8E3320; margin-top:14px; }
 
   body.v-compras #limpiarC{ display:inline-block; }
-  #limpiarC{ display:none; font:inherit; font-size:14px; color:#0F262B; background:transparent;
-    border:1px solid #BFCAC3; border-radius:999px; padding:8px 14px; cursor:pointer; }
+  #limpiarC{ display:none; font:inherit; font-size:14px; color:#1A1A1A; background:transparent;
+    border:1px solid #D6D6D6; border-radius:999px; padding:8px 14px; cursor:pointer; }
 
-  .rnueva{ display:block; width:100%; font:inherit; font-size:16px; font-weight:700; color:#F3F6F2; background:#1C6875; border:0; border-radius:8px; padding:12px; margin:4px 0 6px; cursor:pointer; }
+  .rnueva{ display:block; width:100%; font:inherit; font-size:16px; font-weight:700; color:#FFFFFF; background:#2A8C84; border:0; border-radius:8px; padding:12px; margin:4px 0 6px; cursor:pointer; }
   .mr-acc{ display:flex; gap:10px; margin:12px 0 6px; }
-  .mr-acc button{ font:inherit; font-size:14px; background:transparent; border:1px solid #1C6875; color:#1C6875; border-radius:999px; padding:7px 14px; cursor:pointer; }
+  .mr-acc button{ font:inherit; font-size:14px; background:transparent; border:1px solid #2A8C84; color:#2A8C84; border-radius:999px; padding:7px 14px; cursor:pointer; }
   .mr-acc button.b{ border-color:#8E3320; color:#8E3320; }
-  #rEd{ position:fixed; inset:0; z-index:150; background:#E7EBE7; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:14px 16px calc(120px + env(safe-area-inset-bottom)); color:#0F262B; }
+  #rEd{ position:fixed; inset:0; z-index:150; background:#F4F4F4; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:14px 16px calc(120px + env(safe-area-inset-bottom)); color:#1A1A1A; }
   #rEd[hidden]{ display:none; }
   #rEd h2{ font-size:20px; margin:4px 0 12px; }
-  #rEd label.c{ display:block; font-size:12px; color:#4E6367; margin:10px 0 0; }
-  #rEd input, #rEd select{ font:inherit; font-size:16px; color:#0F262B; background:#F3F6F2; border:1px solid #BFCAC3; border-radius:4px; padding:9px 8px; width:100%; box-sizing:border-box; margin-top:4px; }
+  #rEd label.c{ display:block; font-size:12px; color:#5A5A5A; margin:10px 0 0; }
+  #rEd input, #rEd select{ font:inherit; font-size:16px; color:#1A1A1A; background:#FFFFFF; border:1px solid #D6D6D6; border-radius:4px; padding:9px 8px; width:100%; box-sizing:border-box; margin-top:4px; }
   #rEd .dos{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  #rEd .lin{ background:#F3F6F2; border:1px solid #BFCAC3; border-radius:8px; padding:10px; margin-top:12px; }
+  #rEd .lin{ background:#FFFFFF; border:1px solid #D6D6D6; border-radius:8px; padding:10px; margin-top:12px; }
   #rEd .lin .tres{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
-  #rEd .lin .tres label{ font-size:12px; color:#4E6367; }
+  #rEd .lin .tres label{ font-size:12px; color:#5A5A5A; }
   #rEd .lin .res{ display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:15px; }
   #rEd .lin .res b{ font-variant-numeric:tabular-nums; }
   #rEd .lin .quitar{ font:inherit; font-size:13px; color:#8E3320; background:none; border:0; padding:4px 0; cursor:pointer; }
-  #rEd .mas{ font:inherit; font-size:15px; font-weight:600; color:#1C6875; background:transparent; border:1px dashed #1C6875; border-radius:8px; padding:11px; width:100%; margin-top:12px; cursor:pointer; }
-  #rEd .tot{ position:fixed; left:0; right:0; bottom:0; background:#0F262B; color:#F3F6F2; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); font-variant-numeric:tabular-nums; }
+  #rEd .mas{ font:inherit; font-size:15px; font-weight:600; color:#2A8C84; background:transparent; border:1px dashed #2A8C84; border-radius:8px; padding:11px; width:100%; margin-top:12px; cursor:pointer; }
+  #rEd .tot{ position:fixed; left:0; right:0; bottom:0; background:#1A1A1A; color:#FFFFFF; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); font-variant-numeric:tabular-nums; }
   #rEd .tot .fl{ display:flex; justify-content:space-between; font-size:14px; padding:1px 0; }
   #rEd .tot .fl.g{ font-size:17px; font-weight:700; }
   #rEd .tot .bt{ display:flex; gap:10px; margin-top:8px; }
-  #rEd .tot .bt button{ flex:1; font:inherit; font-size:15px; font-weight:700; border-radius:999px; padding:10px; cursor:pointer; border:1px solid #F3F6F2; background:transparent; color:#F3F6F2; }
-  #rEd .tot .bt button.si{ background:#F3F6F2; color:#0F262B; }
+  #rEd .tot .bt button{ flex:1; font:inherit; font-size:15px; font-weight:700; border-radius:999px; padding:10px; cursor:pointer; border:1px solid #FFFFFF; background:transparent; color:#FFFFFF; }
+  #rEd .tot .bt button.si{ background:#FFFFFF; color:#1A1A1A; }
   #rEd .elegido{ display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:16px; font-weight:600; }
-  #rEd .cambiar{ font:inherit; font-size:13px; color:#1C6875; background:none; border:1px solid #1C6875; border-radius:999px; padding:5px 11px; cursor:pointer; white-space:nowrap; }
+  #rEd .cambiar{ font:inherit; font-size:13px; color:#2A8C84; background:none; border:1px solid #2A8C84; border-radius:999px; padding:5px 11px; cursor:pointer; white-space:nowrap; }
   #rEd .rres{ margin-top:6px; }
-  #rEd .rop{ display:flex; justify-content:space-between; width:100%; text-align:left; font:inherit; font-size:15px; color:#0F262B; background:#fff; border:1px solid #DDE3DE; border-radius:6px; padding:10px; margin-top:6px; cursor:pointer; }
-  #rEd .rop small{ color:#4E6367; font-size:13px; white-space:nowrap; padding-left:8px; }
-  #rEd .rop.otro{ color:#1C6875; font-weight:600; }
-  #rEd .rayuda{ font-size:13px; color:#4E6367; margin:6px 0 0; }
+  #rEd .rop{ display:flex; justify-content:space-between; width:100%; text-align:left; font:inherit; font-size:15px; color:#1A1A1A; background:#fff; border:1px solid #E4E4E4; border-radius:6px; padding:10px; margin-top:6px; cursor:pointer; }
+  #rEd .rop small{ color:#5A5A5A; font-size:13px; white-space:nowrap; padding-left:8px; }
+  #rEd .rop.otro{ color:#2A8C84; font-weight:600; }
+  #rEd .rayuda{ font-size:13px; color:#5A5A5A; margin:6px 0 0; }
   .fcv{ color:#2E6B3E; } .fca{ color:#8A6A12; } .fcr{ color:#8E3320; }
   #recetario{ display:none; }
   body.v-recetas #recetario{ display:block !important; min-height:70vh; }
@@ -216,127 +217,127 @@
   body.v-recetas .barra, body.v-recetas #ayuda, body.v-recetas .tira,
   body.v-recetas #volatil, body.v-recetas .pie{ display:none !important; }
   body.v-recetas{ padding-bottom:20px; }
-  .buscador{ position:sticky; top:0; z-index:5; background:#E7EBE7; padding:10px 0; }
+  .buscador{ position:sticky; top:0; z-index:5; background:#F4F4F4; padding:10px 0; }
   .buscador input{ width:100%; font:inherit; font-size:16px; padding:11px 12px;
-    border:1px solid #BFCAC3; border-radius:6px; background:#F3F6F2; color:#0F262B; }
+    border:1px solid #D6D6D6; border-radius:6px; background:#FFFFFF; color:#1A1A1A; }
   .rgrupo{ margin-top:18px; }
-  .rgrupo > h2{ font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#4E6367;
-    border-bottom:1px solid #BFCAC3; padding-bottom:6px; margin:0 0 4px; }
-  .ficha{ border-bottom:1px solid #BFCAC3; }
+  .rgrupo > h2{ font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#5A5A5A;
+    border-bottom:1px solid #D6D6D6; padding-bottom:6px; margin:0 0 4px; }
+  .ficha{ border-bottom:1px solid #D6D6D6; }
   .ficha summary{ display:flex; gap:10px; align-items:baseline; padding:13px 2px; cursor:pointer;
     list-style:none; font-size:16px; }
   .ficha summary::-webkit-details-marker{ display:none; }
-  .ficha .cod{ color:#1C6875; font-weight:700; font-size:13px; min-width:26px; }
+  .ficha .cod{ color:#2A8C84; font-weight:700; font-size:13px; min-width:26px; }
   .ficha .nom{ flex:1; font-weight:600; }
-  .ficha[open] .nom{ color:#1C6875; }
-  .ficha .sub{ margin:0 0 10px; font-size:14px; color:#4E6367; }
+  .ficha[open] .nom{ color:#2A8C84; }
+  .ficha .sub{ margin:0 0 10px; font-size:14px; color:#5A5A5A; }
   .ficha h3{ font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:#8E3320;
     margin:14px 0 4px; }
   .ficha table{ width:100%; border-collapse:collapse; }
-  .ficha td{ padding:5px 0; border-bottom:1px solid #DDE3DE; font-size:15px; vertical-align:top; }
-  .ficha td.n{ text-align:right; white-space:nowrap; color:#4E6367; width:90px; }
+  .ficha td{ padding:5px 0; border-bottom:1px solid #E4E4E4; font-size:15px; vertical-align:top; }
+  .ficha td.n{ text-align:right; white-space:nowrap; color:#5A5A5A; width:90px; }
   .ficha .lineas p{ margin:5px 0; font-size:15px; }
   .ficha.oculta{ display:none; }
   .rgrupo.oculta{ display:none; }
 
-  body.v-recetas{ background:#E7EBE7 !important; color:#0F262B !important; padding-bottom:30px; }
-  body.v-recetas #recetario{ display:block !important; min-height:70vh; background:#E7EBE7; color:#0F262B; }
-  body.v-recetas .wrap, body.v-recetas header.top{ background:#E7EBE7; }
-  #recetario .rgrupo, #recetario .ficha, #recetario summary{ background:#E7EBE7; }
-  #recetario .nom, #recetario td{ color:#0F262B; }
+  body.v-recetas{ background:#F4F4F4 !important; color:#1A1A1A !important; padding-bottom:30px; }
+  body.v-recetas #recetario{ display:block !important; min-height:70vh; background:#F4F4F4; color:#1A1A1A; }
+  body.v-recetas .wrap, body.v-recetas header.top{ background:#F4F4F4; }
+  #recetario .rgrupo, #recetario .ficha, #recetario summary{ background:#F4F4F4; }
+  #recetario .nom, #recetario td{ color:#1A1A1A; }
 
   #inicio{ display:none; padding:8px 0 30px; }
   body.v-inicio #inicio{ display:block; }
   body.v-inicio header.top{ display:none; }
   body.v-inicio .campos, body.v-inicio .barra, body.v-inicio #ayuda, body.v-inicio .tira,
   body.v-inicio #lista, body.v-inicio #compras, body.v-inicio #recetario, body.v-inicio .pie{ display:none !important; }
-  #inicio .saludo{ font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#4E6367; margin:14px 0 14px; }
+  #inicio .saludo{ font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#5A5A5A; margin:14px 0 14px; }
   #inicio .tarjeta{ display:flex; flex-direction:column; gap:4px; width:100%; text-align:left;
-    font:inherit; background:#F3F6F2; border:1px solid #BFCAC3; border-radius:14px;
-    padding:20px 18px; margin-bottom:12px; cursor:pointer; color:#0F262B; }
+    font:inherit; background:#FFFFFF; border:1px solid #D6D6D6; border-radius:14px;
+    padding:20px 18px; margin-bottom:12px; cursor:pointer; color:#1A1A1A; }
   #inicio .tarjeta .t{ font-size:21px; font-weight:700; }
-  #inicio .tarjeta .d{ font-size:14px; color:#4E6367; }
-  #inicio .tarjeta:active{ background:#E0E7E1; }
+  #inicio .tarjeta .d{ font-size:14px; color:#5A5A5A; }
+  #inicio .tarjeta:active{ background:#EAEAEA; }
   #inicio .enlace{ display:block; margin:18px auto 0; background:none; border:0; font:inherit;
-    font-size:14px; color:#4E6367; text-decoration:underline; cursor:pointer; }
+    font-size:14px; color:#5A5A5A; text-decoration:underline; cursor:pointer; }
   body:not(.v-inicio) #inicio{ display:none !important; }
   body.v-inicio .pestanas{ display:none; }
 
   .ya-en-carta{ display:inline-block; font-size:12px; color:#8E3320; border:1px solid #8E3320;
     border-radius:999px; padding:1px 8px; margin-left:8px; vertical-align:middle; white-space:nowrap; }
-  li.ya-en-carta-li .texto{ color:#7E8F84; }
+  li.ya-en-carta-li .texto{ color:#8A8A8A; }
 
-  #barraPasar{ position:fixed; left:0; right:0; bottom:0; z-index:30; background:#F3F6F2;
-    border-top:1px solid #BFCAC3; padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  #barraPasar{ position:fixed; left:0; right:0; bottom:0; z-index:30; background:#FFFFFF;
+    border-top:1px solid #D6D6D6; padding:10px 16px calc(10px + env(safe-area-inset-bottom));
     display:flex; align-items:center; gap:8px; }
   #barraPasar[hidden]{ display:none; }
-  #barraPasar span{ flex:1; font-size:14px; color:#4E6367; }
+  #barraPasar span{ flex:1; font-size:14px; color:#5A5A5A; }
   #barraPasar button{ font:inherit; font-size:14px; padding:9px 14px; border-radius:999px; cursor:pointer;
-    border:1px solid #1C6875; background:#1C6875; color:#F3F6F2; }
-  #barraPasar #cancelarPasar{ background:transparent; color:#0F262B; border-color:#BFCAC3; }
+    border:1px solid #2A8C84; background:#2A8C84; color:#FFFFFF; }
+  #barraPasar #cancelarPasar{ background:transparent; color:#1A1A1A; border-color:#D6D6D6; }
   body.selec .pie{ display:none; }
   body.selec #barraPasar{ display:flex; }
   body.v-todo #seleccionar, body.v-arch #seleccionar{ display:inline-block; }
   body:not(.v-todo):not(.v-arch) #seleccionar{ display:none; }
-  #seleccionar{ display:none; font:inherit; font-size:14px; color:#0F262B; background:transparent;
-    border:1px solid #BFCAC3; border-radius:999px; padding:8px 14px; cursor:pointer; }
+  #seleccionar{ display:none; font:inherit; font-size:14px; color:#1A1A1A; background:transparent;
+    border:1px solid #D6D6D6; border-radius:999px; padding:8px 14px; cursor:pointer; }
   body.selec .fila-sel{ display:flex !important; }
   .fila-sel{ display:none; align-items:center; gap:12px; min-height:54px; padding:8px 2px; cursor:pointer; position:relative; }
   .fila-sel input{ position:absolute; opacity:0; width:1px; height:1px; }
-  .fila-sel .caja{ flex:0 0 auto; width:26px; height:26px; border:2px solid #0F262B; border-radius:4px; position:relative; }
-  .fila-sel input:checked ~ .caja{ background:#0F262B; }
+  .fila-sel .caja{ flex:0 0 auto; width:26px; height:26px; border:2px solid #1A1A1A; border-radius:4px; position:relative; }
+  .fila-sel input:checked ~ .caja{ background:#1A1A1A; }
   .fila-sel input:checked ~ .caja::after{ content:""; position:absolute; left:7px; top:2px; width:8px; height:14px;
-    border:solid #F3F6F2; border-width:0 3px 3px 0; transform:rotate(45deg); }
+    border:solid #FFFFFF; border-width:0 3px 3px 0; transform:rotate(45deg); }
 
   body.selec li:not(.compra) > .fila, body.selec li:not(.compra) > .fila-sel-x{ display:none !important; }
   body.selec li:not(.compra) > .fila-sel{ display:flex !important; }
-  body.selec .fila-sel .texto{ color:#0F262B; }
-  body.selec .fila-sel input:checked ~ .texto{ color:#1C6875; }
+  body.selec .fila-sel .texto{ color:#1A1A1A; }
+  body.selec .fila-sel input:checked ~ .texto{ color:#2A8C84; }
 
   #modal{ position:fixed; inset:0; z-index:200; background:rgba(15,38,43,.45);
     display:flex; align-items:center; justify-content:center; padding:24px; }
   #modal[hidden]{ display:none; }
-  #modal .caja-m{ background:#F3F6F2; border-radius:14px; padding:20px; max-width:420px; width:100%; }
-  #modal p{ margin:0 0 16px; font-size:16px; color:#0F262B; }
+  #modal .caja-m{ background:#FFFFFF; border-radius:14px; padding:20px; max-width:420px; width:100%; }
+  #modal p{ margin:0 0 16px; font-size:16px; color:#1A1A1A; }
   #modal .btns{ display:flex; gap:8px; justify-content:flex-end; }
   #modal button{ font:inherit; font-size:15px; padding:10px 16px; border-radius:999px; cursor:pointer;
-    border:1px solid #1C6875; background:#1C6875; color:#F3F6F2; }
-  #modal #modalNo{ background:transparent; color:#0F262B; border-color:#BFCAC3; }
+    border:1px solid #2A8C84; background:#2A8C84; color:#FFFFFF; }
+  #modal #modalNo{ background:transparent; color:#1A1A1A; border-color:#D6D6D6; }
 
   .busca{ padding:12px 0 0; }
   body.v-inicio .busca, body.v-recetas .busca{ display:none; }
   .busca input{ width:100%; font:inherit; font-size:16px; padding:11px 12px;
-    border:1px solid #BFCAC3; border-radius:6px; background:#F3F6F2; color:#0F262B; }
+    border:1px solid #D6D6D6; border-radius:6px; background:#FFFFFF; color:#1A1A1A; }
   li.filtrado{ display:none !important; }
   .grupo.filtrado, .cgrupo.filtrado{ display:none !important; }
   #modalInput{ width:100%; font:inherit; font-size:16px; padding:10px 12px; margin:0 0 16px;
-    border:1px solid #BFCAC3; border-radius:6px; background:#fff; color:#0F262B; }
+    border:1px solid #D6D6D6; border-radius:6px; background:#fff; color:#1A1A1A; }
   #modalInput[hidden]{ display:none; }
   li{ position:relative; }
   .ren, .del{ display:none; position:absolute; top:50%; transform:translateY(-50%);
-    font:inherit; font-size:13px; background:#F3F6F2; border:1px solid #BFCAC3;
-    border-radius:999px; padding:6px 10px; cursor:pointer; color:#0F262B; z-index:2; }
+    font:inherit; font-size:13px; background:#FFFFFF; border:1px solid #D6D6D6;
+    border-radius:999px; padding:6px 10px; cursor:pointer; color:#1A1A1A; z-index:2; }
   .ren{ right:46px; } .del{ right:0; color:#8E3320; border-color:#8E3320; }
   body.editando .ren, body.editando .del{ display:inline-block; }
   body.editando .f-off .texto{ padding-right:104px; }
-  .anadir{ display:none; font:inherit; font-size:13px; color:#1C6875; background:transparent;
-    border:1px dashed #BFCAC3; border-radius:999px; padding:7px 12px; margin:8px 0 0; cursor:pointer; }
+  .anadir{ display:none; font:inherit; font-size:13px; color:#2A8C84; background:transparent;
+    border:1px dashed #D6D6D6; border-radius:999px; padding:7px 12px; margin:8px 0 0; cursor:pointer; }
   body.editando .anadir{ display:inline-block; }
 
-  #expHoy{ display:none; font:inherit; font-size:14px; color:#F3F6F2; background:#1C6875;
-    border:1px solid #1C6875; border-radius:999px; padding:8px 14px; cursor:pointer; margin-right:8px; }
+  #expHoy{ display:none; font:inherit; font-size:14px; color:#FFFFFF; background:#2A8C84;
+    border:1px solid #2A8C84; border-radius:999px; padding:8px 14px; cursor:pointer; margin-right:8px; }
   body.v-hoy #expHoy{ display:inline-block; }
 
   #compras .fila-c{ flex-wrap:wrap; }
-  #compras .pre{ width:100%; font-size:12px; color:#4E6367; padding-left:38px; margin-top:-4px; }
-  #compras .imp{ width:100%; font-size:13px; color:#1C6875; font-weight:600; padding-left:38px; }
+  #compras .pre{ width:100%; font-size:12px; color:#5A5A5A; padding-left:38px; margin-top:-4px; }
+  #compras .imp{ width:100%; font-size:13px; color:#2A8C84; font-weight:600; padding-left:38px; }
   #compras .imp:empty{ display:none; }
-  #totalCompra{ position:sticky; bottom:0; background:#F3F6F2; border-top:1px solid #BFCAC3;
-    padding:12px 0; margin-top:20px; font-size:16px; font-weight:600; color:#0F262B; }
-  #totalCompra span{ color:#1C6875; }
+  #totalCompra{ position:sticky; bottom:0; background:#FFFFFF; border-top:1px solid #D6D6D6;
+    padding:12px 0; margin-top:20px; font-size:16px; font-weight:600; color:#1A1A1A; }
+  #totalCompra span{ color:#2A8C84; }
 
-  #recetario .ficha td.n:nth-child(2){ color:#4E6367; width:auto; }
-  #recetario .ficha td.n:last-child{ color:#1C6875; font-weight:600; width:80px; }
+  #recetario .ficha td.n:nth-child(2){ color:#5A5A5A; width:auto; }
+  #recetario .ficha td.n:last-child{ color:#2A8C84; font-weight:600; width:80px; }
   #carta-actual .cod, #subrecetas-actual .cod{ color:#8E3320; }
 
   #ventas{ display:none; }
@@ -344,37 +345,60 @@
   body.v-ventas #lista, body.v-ventas #compras, body.v-ventas #recetario, body.v-ventas #costos, body.v-ventas .campos,
   body.v-ventas .barra, body.v-ventas #ayuda, body.v-ventas .tira, body.v-ventas .busca,
   body.v-ventas #volatil, body.v-ventas .pie, body.v-ventas #totalCompra{ display:none !important; }
-  body.v-ventas .pestanas button[data-v="ventas"]{background:#0F262B;color:var(--alto)}
-  #ventas .vsem{ display:block; font-size:12px; color:#4E6367; margin:14px 0 4px; }
-  #ventas .vsem input{ font:inherit; font-size:16px; width:100%; box-sizing:border-box; background:#F3F6F2; border:1px solid #BFCAC3; border-radius:3px; padding:9px 10px; color:#0F262B; margin-top:4px; }
-  #ventas .vtot{ background:#0F262B; color:#F3F6F2; border-radius:6px; padding:12px 14px; margin:12px 0; font-variant-numeric:tabular-nums; }
+  body.v-ventas .pestanas button[data-v="ventas"]{background:#2A8C84;color:#FFFFFF}
+  #ventas .vsem{ display:block; font-size:12px; color:#5A5A5A; margin:14px 0 4px; }
+  #ventas .vsem input{ font:inherit; font-size:16px; width:100%; box-sizing:border-box; background:#FFFFFF; border:1px solid #D6D6D6; border-radius:3px; padding:9px 10px; color:#1A1A1A; margin-top:4px; }
+  #ventas .vtot{ background:#1A1A1A; color:#FFFFFF; border-radius:6px; padding:12px 14px; margin:12px 0; font-variant-numeric:tabular-nums; }
   #ventas .vtot div{ display:flex; justify-content:space-between; font-size:15px; padding:2px 0; }
-  #ventas .vtot .g{ font-size:19px; font-weight:700; border-top:1px solid #4E6367; margin-top:6px; padding-top:6px; }
-  #ventas .vfila{ display:flex; align-items:center; gap:10px; border-top:1px solid #DDE3DE; padding:8px 0; }
+  #ventas .vtot .g{ font-size:19px; font-weight:700; border-top:1px solid #5A5A5A; margin-top:6px; padding-top:6px; }
+  #ventas .vfila{ display:flex; align-items:center; gap:10px; border-top:1px solid #E4E4E4; padding:8px 0; }
   #ventas .vfila .vn{ flex:1; font-size:15px; }
-  #ventas .vfila .vn small{ display:block; font-size:12px; color:#4E6367; font-variant-numeric:tabular-nums; }
-  #ventas .vfila input{ font:inherit; font-size:16px; width:64px; text-align:right; background:#F3F6F2; border:1px solid #BFCAC3; border-radius:3px; padding:7px 8px; color:#0F262B; }
-  #ventas .votro{ display:grid; grid-template-columns:1fr 64px 64px 56px; gap:6px; border-top:1px solid #DDE3DE; padding:8px 0; }
-  #ventas .votro input{ font:inherit; font-size:15px; min-width:0; background:#F3F6F2; border:1px solid #BFCAC3; border-radius:3px; padding:7px 6px; color:#0F262B; }
-  #ventas h2{ font-size:15px; margin:22px 0 4px; color:#1C6875; }
+  #ventas .vfila .vn small{ display:block; font-size:12px; color:#5A5A5A; font-variant-numeric:tabular-nums; }
+  #ventas .vfila input{ font:inherit; font-size:16px; width:64px; text-align:right; background:#FFFFFF; border:1px solid #D6D6D6; border-radius:3px; padding:7px 8px; color:#1A1A1A; }
+  #ventas .votro{ display:grid; grid-template-columns:1fr 64px 64px 56px; gap:6px; border-top:1px solid #E4E4E4; padding:8px 0; }
+  #ventas .votro input{ font:inherit; font-size:15px; min-width:0; background:#FFFFFF; border:1px solid #D6D6D6; border-radius:3px; padding:7px 6px; color:#1A1A1A; }
+  #ventas h2{ font-size:15px; margin:22px 0 4px; color:#2A8C84; }
   #ventas .vbot{ display:flex; gap:10px; margin-top:20px; }
-  #ventas .vbot button{ font:inherit; font-size:14px; background:transparent; border:1px solid #1C6875; color:#1C6875; border-radius:999px; padding:8px 14px; cursor:pointer; }
+  #ventas .vbot button{ font:inherit; font-size:14px; background:transparent; border:1px solid #2A8C84; color:#2A8C84; border-radius:999px; padding:8px 14px; cursor:pointer; }
   #ventas .vbot button.b{ border-color:#8E3320; color:#8E3320; }
-  #ventas .hfila{ border-top:1px solid #DDE3DE; padding:8px 0; }
+  #ventas .hfila{ border-top:1px solid #E4E4E4; padding:8px 0; }
   #ventas .hfila .a{ display:flex; justify-content:space-between; gap:10px; font-size:15px; }
   #ventas .hfila .a b{ font-variant-numeric:tabular-nums; white-space:nowrap; }
-  #ventas .hfila small{ display:block; font-size:12px; color:#4E6367; font-variant-numeric:tabular-nums; margin-top:2px; }
+  #ventas .hfila small{ display:block; font-size:12px; color:#5A5A5A; font-variant-numeric:tabular-nums; margin-top:2px; }
   #ventas .hfila.duda{ background:#FFF4CC; padding-left:6px; padding-right:6px; }
   #ventas .hfila .nt{ color:#8E3320; }
+  #inventario{ display:none; }
+  body.v-inventario #inventario{ display:block !important; padding-bottom:40px; }
+  body.v-inventario #lista, body.v-inventario #compras, body.v-inventario #recetario, body.v-inventario #costos, body.v-inventario #ventas, body.v-inventario .campos,
+  body.v-inventario .barra, body.v-inventario #ayuda, body.v-inventario .tira, body.v-inventario .busca,
+  body.v-inventario #volatil, body.v-inventario .pie, body.v-inventario #totalCompra{ display:none !important; }
+  #inventario h2{ font-size:15px; margin:22px 0 4px; color:#2A8C84; display:flex; justify-content:space-between; }
+  #inventario .itot{ background:#1A1A1A; color:#FFFFFF; border-radius:6px; padding:12px 14px; margin:12px 0; font-variant-numeric:tabular-nums; }
+  #inventario .itot div{ display:flex; justify-content:space-between; font-size:15px; padding:2px 0; }
+  #inventario .itot .g{ font-size:19px; font-weight:700; }
+  #inventario .ifila{ border-top:1px solid #E4E4E4; padding:8px 0; }
+  #inventario .ifila .a{ display:flex; justify-content:space-between; gap:10px; font-size:15px; }
+  #inventario .ifila .a b{ font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #inventario .ifila small{ display:block; font-size:12px; color:#5A5A5A; margin-top:2px; }
+  #inventario .ifila .nt{ color:#8E3320; }
+  #inventario .ifila .ent{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px; }
+  #inventario .ifila label{ font-size:12px; color:#5A5A5A; }
+  #inventario .ifila input{ font:inherit; font-size:16px; width:100%; box-sizing:border-box; background:#FFFFFF; border:1px solid #D6D6D6; border-radius:3px; padding:7px 8px; color:#1A1A1A; margin-top:2px; text-align:right; }
+  #inventario .ifila input.vacio{ border-color:#8E3320; background:#FBEDEA; }
+  #inventario .ifecha{ display:block; font-size:12px; color:#5A5A5A; margin:14px 0 4px; }
+  #inventario .ifecha input{ font:inherit; font-size:16px; width:100%; box-sizing:border-box; background:#FFFFFF; border:1px solid #D6D6D6; border-radius:3px; padding:9px 10px; margin-top:4px; }
+  #inventario .vbot{ display:flex; gap:10px; margin-top:20px; }
+  #inventario .vbot button{ font:inherit; font-size:14px; background:transparent; border:1px solid #2A8C84; color:#2A8C84; border-radius:999px; padding:8px 14px; cursor:pointer; }
+  #inventario .vbot button.b{ border-color:#8E3320; color:#8E3320; }
   #costos{ display:none; }
   body.v-costos #costos{ display:block !important; padding-bottom:30px; }
   body.v-costos #lista, body.v-costos #compras, body.v-costos #recetario, body.v-costos .campos,
   body.v-costos .barra, body.v-costos #ayuda, body.v-costos .tira, body.v-costos .busca,
   body.v-costos #volatil, body.v-costos .pie, body.v-costos #totalCompra{ display:none !important; }
-  .cintro{ font-size:13px; color:#4E6367; background:#F3F6F2; border:1px solid #BFCAC3;
+  .cintro{ font-size:13px; color:#5A5A5A; background:#FFFFFF; border:1px solid #D6D6D6;
     border-radius:6px; padding:10px 12px; margin:14px 0 4px; }
   .cintro .lv{ color:#2E6B3E; } .cintro .la{ color:#8A6A12; } .cintro .lr{ color:#8E3320; }
-  .cfila{ border-left:4px solid #BFCAC3; padding:10px 0 10px 12px; margin-top:10px; background:#F3F6F2; border-radius:0 6px 6px 0; }
+  .cfila{ border-left:4px solid #D6D6D6; padding:10px 0 10px 12px; margin-top:10px; background:#FFFFFF; border-radius:0 6px 6px 0; }
   .cfila.verde{ border-left-color:#2E6B3E; }
   .cfila.amarillo{ border-left-color:#D9A520; }
   .cfila.rojo{ border-left-color:#8E3320; }
@@ -382,17 +406,47 @@
   .cnom{ font-size:16px; font-weight:600; flex:1; }
   .cpct{ font-size:17px; font-weight:700; font-variant-numeric:tabular-nums; }
   .verde .cpct{ color:#2E6B3E; } .amarillo .cpct{ color:#8A6A12; } .rojo .cpct{ color:#8E3320; }
-  .cfalta{ font-size:12px; color:#4E6367; border:1px dashed #BFCAC3; border-radius:999px; padding:2px 9px; white-space:nowrap; }
-  .cdat{ font-size:13px; color:#4E6367; margin-top:3px; padding-right:12px; }
+  .cfalta{ font-size:12px; color:#5A5A5A; border:1px dashed #D6D6D6; border-radius:999px; padding:2px 9px; white-space:nowrap; }
+  .cdat{ font-size:13px; color:#5A5A5A; margin-top:3px; padding-right:12px; }
   .cnota{ font-size:13px; color:#8E3320; margin-top:4px; padding-right:12px; }
 
   .cfila summary{ list-style:none; cursor:pointer; }
   .cfila summary::-webkit-details-marker{ display:none; }
   .cfila[open]{ padding-bottom:14px; }
   .cing{ width:calc(100% - 12px); border-collapse:collapse; margin-top:10px; }
-  .cing td{ border-top:1px solid #DDE3DE; padding:5px 0; font-size:14px; vertical-align:top; }
-  .cing td.q{ color:#4E6367; text-align:right; white-space:nowrap; padding-right:10px; }
-  .cing td.p{ color:#1C6875; font-weight:600; text-align:right; white-space:nowrap; width:92px; }
+  .cing td{ border-top:1px solid #E4E4E4; padding:5px 0; font-size:14px; vertical-align:top; }
+  .cing td.q{ color:#5A5A5A; text-align:right; white-space:nowrap; padding-right:10px; }
+  .cing td.p{ color:#2A8C84; font-weight:600; text-align:right; white-space:nowrap; width:92px; }
+  :root{ --serif:'Playfair Display', Georgia, 'Times New Roman', serif; }
+  .marca h1, .cab h2, #inicio .tarjeta .t, .ficha .nom, .cnom, #ventas h2, #inventario h2, #rEd h2, .resumen b, .cgrupo > h2{ font-family:var(--serif); }
+  .marca h1{ font-size:20px; font-weight:700; letter-spacing:.12em; }
+  .cab h2, #ventas h2, #inventario h2, .cgrupo > h2{ color:#2A8C84; }
+  .rgrupo > h2{ font-family:var(--serif); font-size:20px; letter-spacing:.02em; color:#2A8C84; text-transform:uppercase; }
+  #inicio .tarjeta .t{ font-size:22px; }
+  .ficha .nom, .cnom{ font-weight:700; }
+  #costos, #ventas, #inventario, #recetario, #compras, #lista{ padding-left:20px !important; padding-right:20px !important; max-width:620px; margin-left:auto; margin-right:auto; }
+  .wrap{ padding:0 20px; }
+  #inicio .tarjeta, .cfila, .cintro, #ventas .hfila, #inventario .ifila, .inuevo{
+    background:
+      radial-gradient(120% 90% at 10% 15%, rgba(42,140,132,.15), transparent 60%),
+      radial-gradient(90% 80% at 92% 88%, rgba(110,170,195,.16), transparent 62%),
+      radial-gradient(70% 60% at 75% 8%, rgba(225,205,160,.22), transparent 65%),
+      #FDFCF9 !important; }
+  #inicio .tarjeta:nth-child(even), .cfila:nth-of-type(even){
+    background:
+      radial-gradient(110% 90% at 90% 12%, rgba(42,140,132,.14), transparent 60%),
+      radial-gradient(90% 80% at 8% 90%, rgba(225,205,160,.24), transparent 62%),
+      radial-gradient(60% 60% at 40% 50%, rgba(110,170,195,.10), transparent 70%),
+      #FDFCF9 !important; }
+  #ventas .hfila, #inventario .ifila{ border:1px solid #E2E2E2; border-radius:10px; padding:10px 12px !important; margin-top:8px; }
+  .cfila{ border-radius:0 10px 10px 0; padding-right:12px; }
+  .cintro{ border-radius:10px; border-color:#E2E2E2 !important; }
+  body.v-compras .pestanas button[data-v="compras"], body.v-recetas .pestanas button[data-v="recetas"], body.v-costos .pestanas button[data-v="costos"]{ background:#2A8C84 !important; color:#FFFFFF !important; }
+  #inventario .inuevo{ border:1px solid #E2E2E2; border-radius:10px; padding:4px 12px 12px; margin-top:26px; }
+  #inventario .iayuda{ font-size:13px; color:#5A5A5A; margin:6px 0; }
+  #inventario .imov{ font-size:13px; color:#5A5A5A; margin:3px 0; }
+  #inventario textarea{ font-size:14px; width:100%; box-sizing:border-box; background:#fff; border:1px solid #D6D6D6; border-radius:6px; padding:8px; font-family:ui-monospace,Menlo,monospace; }
+  #inventario .ianadir{ display:block; width:100%; font:inherit; font-size:15px; font-weight:700; color:#FFFFFF; background:#2A8C84; border:0; border-radius:999px; padding:11px; margin-top:10px; cursor:pointer; }
 </style>
 </head>
 <body class="v-todo">
@@ -424,6 +478,7 @@
   <button type="button" class="tarjeta" data-ir="recetas">
     <span class="t">Recetario</span><span class="d">Fichas técnicas, con buscador</span></button>
   <button type="button" class="tarjeta" data-ir="costos"><span class="t">Costos del menú</span><span class="d">Coste, precio y margen de cada plato</span></button>
+  <button type="button" class="tarjeta" data-ir="inventario"><span class="t">Inventario</span><span class="d">Lo que hay en cámara, con su valor</span></button>
   <button type="button" class="tarjeta" data-ir="ventas"><span class="t">Ventas</span><span class="d">Platos vendidos, IVA y ganancia de la semana</span></button>
   <button type="button" class="enlace" data-ir="arch">Guardadas</button>
 </main>
@@ -2924,6 +2979,18 @@
 
 <details class="cfila amarillo"><summary><div class="ctop"><span class="cnom">Croquetas del día, ración de 6</span><span class="cpct">34 %</span></div><div class="cdat">Coste 4,32 € · sin IVA 12,73 € · PVP 14,00 € · gana 8,41 €</div><div class="cnota">Precio fijo. El coste va de 3,00 € a 4,32 € según el sabor. Se muestra el peor caso, el gambón.</div></summary><table class="cing"><tbody><tr><td>Croqueta de cecina o pollo</td><td class="q">6 uds</td><td class="p">3,00 €</td></tr><tr><td>Croqueta de boletus y trufa</td><td class="q">6 uds</td><td class="p">3,90 €</td></tr><tr><td>Croqueta de chuleta</td><td class="q">6 uds</td><td class="p">4,26 €</td></tr><tr><td>Croqueta de gambón</td><td class="q">6 uds</td><td class="p">4,32 €</td></tr></tbody></table></details><details class="cfila verde"><summary><div class="ctop"><span class="cnom">Croquetas del día, media ración de 3</span><span class="cpct">30 %</span></div><div class="cdat">Coste 2,16 € · sin IVA 7,27 € · PVP 8,00 € · gana 5,11 €</div><div class="cnota">Precio fijo. El coste va de 1,50 € a 2,16 € según el sabor. Se muestra el peor caso, el gambón.</div></summary><table class="cing"><tbody><tr><td>Croqueta de cecina o pollo</td><td class="q">3 uds</td><td class="p">1,50 €</td></tr><tr><td>Croqueta de boletus y trufa</td><td class="q">3 uds</td><td class="p">1,95 €</td></tr><tr><td>Croqueta de chuleta</td><td class="q">3 uds</td><td class="p">2,13 €</td></tr><tr><td>Croqueta de gambón</td><td class="q">3 uds</td><td class="p">2,16 €</td></tr></tbody></table></details><details class="cfila verde"><summary><div class="ctop"><span class="cnom">Gyozas del día, ración de 6</span><span class="cpct">16 %</span></div><div class="cdat">Coste 1,98 € · sin IVA 12,73 € · PVP 14,00 € · gana 10,75 €</div><div class="cnota">Precio fijo. El coste va de 0,94 € a 1,98 € según el tipo. Se muestra el peor caso, el pato.</div></summary><table class="cing"><tbody><tr><td>Gyoza de cabrito</td><td class="q">6 uds</td><td class="p">0,94 €</td></tr><tr><td>Gyoza de pollo black fungus</td><td class="q">6 uds</td><td class="p">1,14 €</td></tr><tr><td>Gyoza de vegetales</td><td class="q">6 uds</td><td class="p">1,26 €</td></tr><tr><td>Gyoza de langostino</td><td class="q">6 uds</td><td class="p">1,56 €</td></tr><tr><td>Gyoza de pato</td><td class="q">6 uds</td><td class="p">1,98 €</td></tr></tbody></table></details><details class="cfila verde"><summary><div class="ctop"><span class="cnom">Atún tartar con wasabi</span><span class="cpct">25 %</span></div><div class="cdat">Coste 3,19 € · sin IVA 12,73 € · PVP 14,00 € · gana 9,53 €</div><div class="cnota">Lomo Mackintosh a 29,90 €/kg con 15 % de merma: 35,17 €/kg útil.</div></summary><table class="cing"><tbody><tr><td>Atún rojo del lomo</td><td class="q">80 g</td><td class="p">2,81 €</td></tr><tr><td>Salsa de soya tartar</td><td class="q">30 g</td><td class="p">0,10 €</td></tr><tr><td>Sésamo blanco y negro</td><td class="q">10 g</td><td class="p">0,12 €</td></tr><tr><td>Cebollino</td><td class="q">5 g</td><td class="p">0,10 €</td></tr><tr><td>Galleta oblea</td><td class="q">1 ud</td><td class="p">no se cuenta</td></tr><tr><td>Mayo wasabi</td><td class="q">5 g</td><td class="p">0,06 €</td></tr></tbody></table></details><details class="cfila verde"><summary><div class="ctop"><span class="cnom">Atún tartar con trufa</span><span class="cpct">25 %</span></div><div class="cdat">Coste 3,23 € · sin IVA 12,73 € · PVP 14,00 € · gana 9,49 €</div><div class="cnota">Lomo Mackintosh a 29,90 €/kg con 15 % de merma: 35,17 €/kg útil.</div></summary><table class="cing"><tbody><tr><td>Atún rojo del lomo</td><td class="q">80 g</td><td class="p">2,81 €</td></tr><tr><td>Salsa de soya tartar</td><td class="q">30 g</td><td class="p">0,10 €</td></tr><tr><td>Sésamo blanco y negro</td><td class="q">10 g</td><td class="p">0,12 €</td></tr><tr><td>Cebollino</td><td class="q">5 g</td><td class="p">0,10 €</td></tr><tr><td>Galleta oblea</td><td class="q">1 ud</td><td class="p">no se cuenta</td></tr><tr><td>Aceite de trufa</td><td class="q">5 g</td><td class="p">0,10 €</td></tr></tbody></table></details><details class="cfila amarillo"><summary><div class="ctop"><span class="cnom">Atún tartar con foie</span><span class="cpct">39 %</span></div><div class="cdat">Coste 4,97 € · sin IVA 12,73 € · PVP 14,00 € · gana 7,75 €</div><div class="cnota">Lomo Mackintosh a 29,90 €/kg con 15 % de merma: 35,17 €/kg útil.</div></summary><table class="cing"><tbody><tr><td>Atún rojo del lomo</td><td class="q">80 g</td><td class="p">2,81 €</td></tr><tr><td>Salsa de soya tartar</td><td class="q">30 g</td><td class="p">0,10 €</td></tr><tr><td>Sésamo blanco y negro</td><td class="q">10 g</td><td class="p">0,12 €</td></tr><tr><td>Cebollino</td><td class="q">5 g</td><td class="p">0,10 €</td></tr><tr><td>Galleta oblea</td><td class="q">1 ud</td><td class="p">no se cuenta</td></tr><tr><td>Foie, media porción</td><td class="q">50 g</td><td class="p">1,84 €</td></tr></tbody></table></details><details class="cfila amarillo"><summary><div class="ctop"><span class="cnom">Tosta de ventresca curada</span><span class="cpct">31 %</span></div><div class="cdat">Coste 2,86 € · sin IVA 9,09 € · PVP 10,00 € · gana 6,23 €</div><div class="cnota">La ventresca sale del lomo de atún a 29,90 €/kg con 15 % de merma, o sea 35,17 €/kg útil.</div></summary><table class="cing"><tbody><tr><td>Ventresca del lomo</td><td class="q">70 g</td><td class="p">2,46 €</td></tr><tr><td>Pan macho</td><td class="q">1 rebanada</td><td class="p">0,32 €</td></tr><tr><td>Crema de guisantes</td><td class="q">10 g</td><td class="p">0,02 €</td></tr><tr><td>Uvas verdes</td><td class="q">al pase</td><td class="p">0,06 €</td></tr><tr><td>Tapenade</td><td class="q">10 g</td><td class="p">receta propia</td></tr></tbody></table></details><details class="cfila amarillo"><summary><div class="ctop"><span class="cnom">Paté de ventresca</span><span class="cpct">36 %</span></div><div class="cdat">Coste 1,97 € · sin IVA 5,45 € · PVP 6,00 € · gana 3,48 €</div><div class="cnota">El paté se hace con ventresca del lomo, a 35,17 €/kg útil.</div></summary><table class="cing"><tbody><tr><td>Paté de ventresca</td><td class="q">50 g</td><td class="p">1,78 €</td></tr><tr><td>Pan</td><td class="q">1 rebanada</td><td class="p">0,11 €</td></tr><tr><td>Morrones agridulces</td><td class="q">20 g</td><td class="p">0,08 €</td></tr></tbody></table></details><details class="cfila verde"><summary><div class="ctop"><span class="cnom">Helado frito de chocolate</span><span class="cpct">16 %</span></div><div class="cdat">Coste 0,99 € · sin IVA 6,36 € · PVP 7,00 € · gana 5,37 €</div><div class="cnota">La bola cuesta lo mismo que la de pistacho. Crema de fresas: 500 g de nata y 250 g de fresa congelada.</div></summary><table class="cing"><tbody><tr><td>Bola de helado de chocolate</td><td class="q">1 ud</td><td class="p">0,58 €</td></tr><tr><td>Harina, huevo y panko</td><td class="q">empanado</td><td class="p">0,27 €</td></tr><tr><td>Crumble de avena y nueces</td><td class="q">10 g</td><td class="p">0,06 €</td></tr><tr><td>Crema de fresas</td><td class="q">20 g</td><td class="p">0,08 €</td></tr></tbody></table></details></main>
 <div id="rEd" hidden></div>
+<main id="inventario">
+<p class="cintro">Cantidad y precio de cada producto. El precio es sin IVA, del último albarán o del coste de la receta propia. Gyozas y croquetas van por peso. Buñuelos por unidad y bolsa cerrada. En rojo: falta el precio.</p>
+<label class="ifecha">Fecha del recuento<input type="text" id="iFecha"></label>
+<div class="itot" id="iTot"></div>
+<div id="iLista"></div>
+<div class="inuevo"><h2><span>Importar</span></h2>
+<p class="iayuda">Pega aquí el código que te da Claude: un albarán, una producción, las ventas de la semana o un recuento. La app suma, resta o pone las cantidades sola.</p>
+<textarea id="iCod" rows="4" placeholder="KALETA{...}"></textarea>
+<button type="button" class="ianadir" id="iImp">Aplicar código</button>
+<div id="iMov"></div></div>
+<div class="vbot"><button type="button" id="iCopiar">Copiar resumen</button><button type="button" class="b" id="iNuevo">Nuevo recuento</button></div>
+</main>
 <main id="ventas">
 <h2 style="margin-top:14px">Histórico del TPV · 1 sep a 12 dic 2026</h2>
 <p class="cintro">Importes reales del informe del TPV, solo cocina. La ganancia y el food cost solo cuentan los platos que tienen ficha de coste. Amarillo: unidades dudosas.</p>
@@ -3458,7 +3525,7 @@
   volver.type = 'button';
   volver.id = 'volver';
   volver.textContent = '← Inicio';
-  volver.style.cssText = 'font:inherit;font-size:14px;color:#1C6875;background:none;border:0;padding:6px 0;cursor:pointer;';
+  volver.style.cssText = 'font:inherit;font-size:14px;color:#2A8C84;background:none;border:0;padding:6px 0;cursor:pointer;';
   document.querySelector('header.top .marca').appendChild(volver);
   volver.addEventListener('click', function(){ document.body.className = 'v-inicio'; window.scrollTo(0,0); });
   document.body.className = 'v-inicio';
@@ -4089,9 +4156,117 @@
 </script>
 <script>
 (function(){
+  var CLAVE_I = 'kaleta:inventario:v1';
+  var BASE = [{"id": "i0", "g": "Gyozas", "n": "Gyoza vegetales", "q": 1.8, "u": "kg", "p": 12.92, "d": "Cantidad aproximada: bolsas pasadas a kilos. Cámbiala por el peso real.", "nt": "Bolsa 600 g a 7,75 €. Pon el peso total, abiertas y cerradas."}, {"id": "i1", "g": "Gyozas", "n": "Gyoza pato", "q": 0.6, "u": "kg", "p": 16.3, "d": "Cantidad aproximada: bolsas pasadas a kilos. Cámbiala por el peso real.", "nt": "Bolsa 600 g a 9,78 €. Pon el peso total."}, {"id": "i2", "g": "Gyozas", "n": "Gyoza cerdo", "q": 0.6, "u": "kg", "p": null, "d": "Cantidad aproximada: bolsas pasadas a kilos. Cámbiala por el peso real.", "nt": "Sin precio. Pon el peso total."}, {"id": "i3", "g": "Gyozas", "n": "Gyoza langostinos", "q": 3.0, "u": "kg", "p": 13.08, "d": "Cantidad aproximada: bolsas pasadas a kilos. Cámbiala por el peso real.", "nt": "Bolsa 600 g a 7,85 €. Pon el peso total."}, {"id": "i4", "g": "Croquetas", "n": "Croqueta gambón", "q": 2, "u": "kg", "p": 20.62, "d": "Cantidad aproximada: bolsas pasadas a kilos. Cámbiala por el peso real.", "nt": "Caja 4 kg a 82,49 €. Pon el peso total."}, {"id": "i5", "g": "Croquetas", "n": "Croqueta chuleta", "q": 3, "u": "kg", "p": 20.31, "d": "Cantidad aproximada: bolsas pasadas a kilos. Cámbiala por el peso real.", "nt": "Caja 4 kg a 81,23 €. Pon el peso total."}, {"id": "i6", "g": "Croquetas", "n": "Croqueta cecina", "q": 1, "u": "kg", "p": 14.34, "d": "Cantidad aproximada: bolsas pasadas a kilos. Cámbiala por el peso real.", "nt": "Caja 4 kg a 57,37 €. Pon el peso total."}, {"id": "i7", "g": "Carnes", "n": "Presa ibérica", "q": 2.805, "u": "kg", "p": 21.29, "d": "3 piezas de 855 g + 2 porciones de 120 g", "nt": ""}, {"id": "i8", "g": "Carnes", "n": "Magret", "q": 0.52, "u": "kg", "p": 21.88, "d": "", "nt": ""}, {"id": "i9", "g": "Carnes", "n": "Foie escalopa", "q": 2, "u": "paquete", "p": 36.85, "d": "Paquete de 1 kg, escalopas de 40 a 60 g", "nt": "36,85 €/kg."}, {"id": "i10", "g": "Carnes", "n": "Morcilla", "q": 1.502, "u": "kg", "p": 5.62, "d": "3 paq: 505, 500, 497", "nt": ""}, {"id": "i11", "g": "Carnes", "n": "Pulled pork", "q": 3.411, "u": "kg", "p": 6.85, "d": "6 paq: 526, 556, 741, 545, 561, 482", "nt": "Receta propia."}, {"id": "i12", "g": "Carnes", "n": "Pulled mole", "q": 1.166, "u": "kg", "p": 6.92, "d": "2 paq: 566, 600", "nt": "Receta propia."}, {"id": "i13", "g": "Carnes", "n": "Polvo de chorizo", "q": 0.654, "u": "kg", "p": 10.41, "d": "2 paq: 294, 360", "nt": "Receta propia."}, {"id": "i48", "g": "Carnes", "n": "Jamón ibérico", "q": 7, "u": "ud", "p": 6.8, "d": "", "nt": "Coste 6,80 € por unidad, dado por Angel."}, {"id": "i14", "g": "Mar", "n": "Pulpo", "q": 13, "u": "pata", "p": 7.0, "d": "", "nt": "Pata de 200 g a 35 €/kg."}, {"id": "i15", "g": "Mar", "n": "Buñuelo", "q": 23, "u": "ud", "p": 0.57, "d": "", "nt": "Caja de 100 a 57,29 €."}, {"id": "i16", "g": "Mar", "n": "Buñuelo, bolsas cerradas", "q": 2, "u": "bolsa", "p": 28.65, "d": "", "nt": "Bolsa de 50 dentro de la caja de 100."}, {"id": "i17", "g": "Mar", "n": "Paté de ventresca", "q": 3.95, "u": "kg", "p": 35.6, "d": "6 paq: 482, 820, 757, 710, 469, 712", "nt": "Receta propia."}, {"id": "i18", "g": "Mar", "n": "Calamar, merma", "q": 0.743, "u": "kg", "p": 14.75, "d": "2 paq: 437, 306", "nt": "Calamar nacional M, Llinares 18 dic: 14,75 €/kg."}, {"id": "i19", "g": "Mar", "n": "Tataki", "q": 10, "u": "ud", "p": 4.69, "d": "", "nt": "Porción de atún en costra, 130 g."}, {"id": "i49", "g": "Mar", "n": "Ventresca curada", "q": 1.6725, "u": "kg", "p": 35.18, "d": "", "nt": "Ventresca del lomo a 35,18 €/kg útil."}, {"id": "i50", "g": "Mar", "n": "Calamar limpio", "q": 0.822, "u": "kg", "p": 21.07, "d": "", "nt": "Calamar entero a 14,75 €/kg con 30 % de merma de limpieza: 21,07 €/kg limpio."}, {"id": "i51", "g": "Mar", "n": "Anchoa del Cantábrico", "q": 4, "u": "lata", "p": 12.42, "d": "", "nt": "Lata de 8, Yurrita, Picking."}, {"id": "i20", "g": "Cremas y purés", "n": "Crema de guisantes", "q": 1.168, "u": "kg", "p": 1.71, "d": "4 paq: 326, 260, 317, 265", "nt": "Receta propia."}, {"id": "i21", "g": "Cremas y purés", "n": "Crema de boniato", "q": 0.9, "u": "kg", "p": 2.04, "d": "2 paq: 450, 450", "nt": "Receta propia."}, {"id": "i22", "g": "Cremas y purés", "n": "Crema de hongo", "q": 0.914, "u": "kg", "p": 3.0, "d": "2 paq: 470, 444", "nt": "Receta propia."}, {"id": "i23", "g": "Cremas y purés", "n": "Puré para pulpo", "q": 1.939, "u": "kg", "p": 1.85, "d": "3 paq: 641, 656, 642", "nt": "Receta propia."}, {"id": "i24", "g": "Cremas y purés", "n": "Puré de papa congelado", "q": 0.507, "u": "kg", "p": 2.62, "d": "1 paq", "nt": "Precio de la patata precocida."}, {"id": "i26", "g": "Verduras", "n": "Guisantes", "q": 1.4, "u": "kg", "p": 1.56, "d": "", "nt": ""}, {"id": "i27", "g": "Verduras", "n": "Alcachofas", "q": 21, "u": "ud", "p": 0.95, "d": "Sueltas. El paquete trae 20.", "nt": ""}, {"id": "i28", "g": "Verduras", "n": "Remolacha", "q": 0.76, "u": "kg", "p": null, "d": "2 paq: 428, 332", "nt": "Sin precio por kilo: se compra por manojo a 1,40 €."}, {"id": "i29", "g": "Verduras", "n": "Milhoja de papa", "q": 1.434, "u": "kg", "p": 20.0, "d": "1 paq", "nt": ""}, {"id": "i30", "g": "Panes", "n": "Bao negro", "q": 20, "u": "ud", "p": 0.78, "d": "", "nt": ""}, {"id": "i31", "g": "Panes", "n": "Pan sin gluten", "q": 1, "u": "caja", "p": 31.26, "d": "", "nt": "Caja de 40."}, {"id": "i32", "g": "Panes", "n": "Pan", "q": 5, "u": "ud", "p": 0.81, "d": "Más una caja sin contar", "nt": "Precio del pan rústico. Confirmar."}, {"id": "i33", "g": "Panes", "n": "Pan diamante", "q": 40, "u": "ud", "p": 0.11, "d": "Más una caja sin contar", "nt": ""}, {"id": "i34", "g": "Helados", "n": "Helado mandarina", "q": 0.5, "u": "tarrina", "p": null, "d": "", "nt": "Sin precio."}, {"id": "i35", "g": "Helados", "n": "Helado limón", "q": 1, "u": "tarrina", "p": null, "d": "", "nt": "Sin precio."}, {"id": "i36", "g": "Helados", "n": "Helado mango", "q": 0.5, "u": "tarrina", "p": null, "d": "", "nt": "Sin precio."}, {"id": "i37", "g": "Helados", "n": "Helado vainilla", "q": 0.5, "u": "tarrina", "p": null, "d": "", "nt": "Sin precio."}, {"id": "i38", "g": "Salsas y otros", "n": "Yema curada Yemmy humo", "q": 6, "u": "manga", "p": 9.54, "d": "", "nt": "Manga 250 g a 38,16 €/kg."}, {"id": "i39", "g": "Salsas y otros", "n": "Salsa mole", "q": 0.725, "u": "kg", "p": null, "d": "1 paq", "nt": "Sin precio."}, {"id": "i40", "g": "Salsas y otros", "n": "Tapenade", "q": 0.46, "u": "kg", "p": null, "d": "1 paq", "nt": "Receta propia sin precio."}, {"id": "i41", "g": "Salsas y otros", "n": "Suero de payoyo", "q": 0.563, "u": "kg", "p": null, "d": "2 paq: 370, 193", "nt": "Sin precio."}, {"id": "i42", "g": "Fruta", "n": "Compota de manzana", "q": 2.556, "u": "kg", "p": 3.99, "d": "1 paq de 736 g + 1.820 g nuevos", "nt": "Receta propia."}, {"id": "i43", "g": "Fruta", "n": "Mermelada de mango", "q": 0.291, "u": "kg", "p": 3.42, "d": "1 paq", "nt": "Jalea de mango verde."}, {"id": "i44", "g": "Fruta", "n": "Fresa congelada", "q": 0.483, "u": "kg", "p": 3.58, "d": "1 paq", "nt": ""}, {"id": "i55", "g": "Fruta", "n": "Uvas al Jerez", "q": 1.489, "u": "kg", "p": null, "d": "", "nt": "Receta propia sin precio."}, {"id": "i56", "g": "Fruta", "n": "Confit de naranja", "q": 0.784, "u": "kg", "p": 0.85, "d": "", "nt": "Receta propia: cáscara de naranja (merma, no cuenta), su peso en azúcar y agua. Azúcar a 1,69 €/kg; el agua se evapora. Unos 0,85 €/kg."}, {"id": "i57", "g": "Fruta", "n": "Pera al vino", "q": 4, "u": "ud", "p": null, "d": "", "nt": "Sin ficha de coste."}, {"id": "i45", "g": "Fritos", "n": "Queso frito", "q": 40, "u": "ud", "p": 0.62, "d": "", "nt": "Brie 40 g y rebozado."}, {"id": "i46", "g": "Fritos", "n": "Helado frito chocolate", "q": 22, "u": "ud", "p": 0.85, "d": "", "nt": "Bola y empanado."}, {"id": "i47", "g": "Fritos", "n": "Helado frito pistacho", "q": 25, "u": "ud", "p": 0.85, "d": "", "nt": "Bola y empanado."}, {"id": "i52", "g": "Lácteos y huevos", "n": "Crema de payoyo", "q": 0.384, "u": "kg", "p": 7.0, "d": "", "nt": "Receta propia."}, {"id": "i53", "g": "Lácteos y huevos", "n": "Brie", "q": 1, "u": "kg", "p": 10.54, "d": "", "nt": "Pieza 500 g a 5,27 €."}, {"id": "i54", "g": "Lácteos y huevos", "n": "Huevos de codorniz", "q": 4, "u": "paquete", "p": 1.95, "d": "", "nt": "Estuche de 18, Makro."}];
+  function eur(x){ return (Math.round(x*100)/100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €'; }
+  function n(v){ v = String(v==null?'':v).replace(',', '.').trim(); var x = parseFloat(v); return isNaN(x) ? null : x; }
+  function txt(x){ return x == null ? '' : String(x).replace('.', ','); }
+  function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+  function leer(){ try { var d = JSON.parse(localStorage.getItem(CLAVE_I) || 'null'); if (d && d.q) return d; } catch(e){} return { fecha:'19 de diciembre de 2026', q:{}, p:{} }; }
+  function guardar(){ try { localStorage.setItem(CLAVE_I, JSON.stringify(D)); } catch(e){} }
+  var D = leer(); if (!D.extra) D.extra = []; if (!D.mov) D.mov = [];
+  function todos(){ return BASE.concat(D.extra); }
+  function porId(id){ return todos().filter(function(x){ return x.id === id; })[0]; }
+  function cant(it){ return it.id in D.q ? n(D.q[it.id]) : it.q; }
+  function prec(it){ return it.id in D.p ? n(D.p[it.id]) : it.p; }
+  var lista = document.getElementById('iLista');
+  function pintar(){
+    document.getElementById('iFecha').value = D.fecha || '';
+    var h = '', g = null, orden = [];
+    todos().forEach(function(it){ if (orden.indexOf(it.g) < 0) orden.push(it.g); });
+    var L = []; orden.forEach(function(gr){ todos().forEach(function(it){ if (it.g === gr) L.push(it); }); });
+    L.forEach(function(it){
+      if (it.g !== g){ g = it.g; h += '<h2><span>' + esc(g) + '</span><span data-sub="' + esc(g) + '"></span></h2>'; }
+      var q = cant(it), p = prec(it);
+      h += '<div class="ifila" data-id="' + it.id + '"><div class="a"><span>' + esc(it.n) + '</span><b class="iv"></b></div>' +
+        (it.d ? '<small>' + esc(it.d) + '</small>' : '') + (it.nt ? '<small' + (/Sin precio|Falta|Supuesto|Confirmar|sin precio/.test(it.nt) ? ' class="nt"' : '') + '>' + esc(it.nt) + '</small>' : '') +
+        '<div class="ent"><label>Cantidad (' + esc(it.u) + ')<input type="text" inputmode="decimal" data-c="q" value="' + esc(txt(q)) + '"></label>' +
+        '<label>€ por ' + esc(it.u) + '<input type="text" inputmode="decimal" data-c="p" value="' + esc(txt(p)) + '"' + (p == null ? ' class="vacio" placeholder="falta"' : '') + '></label></div></div>';
+    });
+    lista.innerHTML = h; calcular();
+  }
+  function calcular(){
+    var tot = 0, falta = 0, sub = {};
+    todos().forEach(function(it){
+      var q = cant(it) || 0, p = prec(it), v = p == null ? null : q * p;
+      var f = lista.querySelector('.ifila[data-id="' + it.id + '"] .iv'); if (f){ f.textContent = v == null ? 'sin precio' : eur(v); f.style.color = q < 0 ? '#8E3320' : ''; }
+      if (v == null){ if (q) falta++; } else { tot += v; sub[it.g] = (sub[it.g] || 0) + v; }
+    });
+    lista.querySelectorAll('[data-sub]').forEach(function(el){ el.textContent = eur(sub[el.dataset.sub] || 0); });
+    document.getElementById('iTot').innerHTML = '<div class="g"><span>Valor del inventario</span><span>' + eur(tot) + '</span></div>' +
+      '<div><span>Productos contados</span><span>' + todos().length + '</span></div>' +
+      (falta ? '<div><span>Sin precio, no suman</span><span>' + falta + '</span></div>' : '');
+    return { tot: tot, falta: falta, sub: sub };
+  }
+  document.getElementById('inventario').addEventListener('input', function(e){
+    var el = e.target;
+    if (el.id === 'iFecha'){ D.fecha = el.value; guardar(); return; }
+    var f = el.closest('.ifila'); if (!f || !el.dataset.c) return;
+    D[el.dataset.c][f.dataset.id] = el.value.trim();
+    if (el.dataset.c === 'p') el.classList.toggle('vacio', n(el.value) == null);
+    guardar(); calcular();
+  });
+  document.getElementById('iNuevo').addEventListener('click', function(){
+    window.kalPregunta('Se ponen todas las cantidades a cero para contar de nuevo. Los precios se quedan. Sigo?', function(){
+      var q = {}; todos().forEach(function(it){ q[it.id] = ''; });
+      D = { fecha:'', q:q, p:D.p, extra:D.extra, mov:D.mov }; guardar(); pintar();
+    });
+  });
+  document.getElementById('iCopiar').addEventListener('click', function(){
+    var r = calcular(), l = ['KALETA · INVENTARIO · ' + (D.fecha || 'sin fecha'), ''], g = null, orden = [];
+    todos().forEach(function(it){ if (orden.indexOf(it.g) < 0) orden.push(it.g); });
+    var L = []; orden.forEach(function(gr){ todos().forEach(function(it){ if (it.g === gr) L.push(it); }); });
+    L.forEach(function(it){
+      var q = cant(it), p = prec(it); if (!q) return;
+      if (it.g !== g){ g = it.g; l.push('', g.toUpperCase() + ': ' + eur(r.sub[g] || 0)); }
+      l.push(it.n + ': ' + txt(q) + ' ' + it.u + (p == null ? ' · sin precio' : ' · ' + eur(q * p)));
+    });
+    l.push('', 'TOTAL: ' + eur(r.tot) + (r.falta ? ' (' + r.falta + ' productos sin precio)' : ''));
+    var t = l.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ window.kalAviso('Resumen copiado.'); }, function(){ window.kalAviso(t); });
+    else window.kalAviso(t);
+  });
+  var TIPO = { entrada:'Entrada de albarán', produccion:'Producción', salida:'Salida por ventas', recuento:'Recuento' };
+  function pintarMov(){
+    var m = D.mov.slice(-10).reverse();
+    document.getElementById('iMov').innerHTML = m.length ? '<p class="iayuda" style="margin-top:14px"><b>Últimos movimientos</b></p>' + m.map(function(x){ return '<p class="imov">' + esc(x.f || '') + ' · ' + esc(TIPO[x.t] || x.t) + ' · ' + esc(x.ref || '') + ' · ' + x.n + ' líneas</p>'; }).join('') : '';
+  }
+  document.getElementById('iImp').addEventListener('click', function(){
+    var t = document.getElementById('iCod').value.trim(), c;
+    try { c = JSON.parse(t.replace(/^KALETA/, '')); } catch(e){ window.kalAviso('El código no se puede leer. Cópialo entero, desde KALETA hasta el final.'); return; }
+    if (!c || !TIPO[c.t] || !Array.isArray(c.l)){ window.kalAviso('El código no tiene el formato esperado.'); return; }
+    var ya = c.id ? D.mov.filter(function(x){ return x.id === c.id; })[0] : null;
+    if (ya){ window.kalAviso('Este código ya se aplicó (' + (ya.f || '') + '). No lo aplico dos veces.'); return; }
+    window.kalPregunta(TIPO[c.t] + ' · ' + (c.ref || '') + ' · ' + c.l.length + ' líneas. ¿Lo aplico?', function(){
+      c.l.forEach(function(l){
+        var it = l.id ? porId(l.id) : null;
+        if (!it && l.n){
+          it = todos().filter(function(x){ return x.n.toLowerCase() === String(l.n).toLowerCase(); })[0];
+          if (!it){ it = { id:'x' + Date.now() + Math.floor(Math.random()*1000), g:l.g || 'Otros', n:l.n, q:0, u:l.u || 'ud', p:null, d:'', nt:l.nt || '', extra:true }; D.extra.push(it); }
+        }
+        if (!it) return;
+        var q = cant(it) || 0, v = Number(l.q) || 0;
+        if (c.t === 'entrada') q = q + v;
+        else if (c.t === 'salida') q = q - v;
+        else if (c.t === 'produccion') q = q + v;
+        else if (c.t === 'recuento') q = v;
+        D.q[it.id] = String(Math.round(q * 1000) / 1000);
+        if (l.p != null) D.p[it.id] = String(l.p);
+      });
+      if (c.t === 'recuento' && c.f) D.fecha = c.f;
+      D.mov.push({ id:c.id || '', t:c.t, f:c.f || '', ref:c.ref || '', n:c.l.length });
+      guardar(); pintar(); pintarMov();
+      document.getElementById('iCod').value = '';
+    });
+  });
+  pintar(); pintarMov();
+})();
+</script>
+<script>
+(function(){
   var URL_SUPA = "https://zdvjvypkgmkipnwbcbnw.supabase.co";
   var KEY_SUPA = "sb_publishable_p8CEgQ4HxtODXMIhEbB-og_msKitAUu";
-  var CLAVES = ["kaleta:mep:v3","kaleta:compras:v1","kaleta:movidas:v1","kaleta:edit:v1","kaleta:ventas:v2","kaleta:recetas:v1"];
+  var CLAVES = ["kaleta:mep:v3","kaleta:compras:v1","kaleta:movidas:v1","kaleta:edit:v1","kaleta:ventas:v2","kaleta:recetas:v1","kaleta:inventario:v1"];
   var cab = { "apikey": KEY_SUPA, "Authorization": "Bearer " + KEY_SUPA, "Content-Type": "application/json" };
   var ultimoToque = 0, sellos = {}, parado = false;
 
