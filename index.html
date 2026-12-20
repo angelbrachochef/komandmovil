@@ -3149,7 +3149,7 @@ html.noche ::placeholder{color:#8C9391}
 <div class="btns"><button type="button" id="modalNo">Cancelar</button>
 <button type="button" id="modalSi">Aceptar</button></div></div></div>
 <div id="imprimible"></div>
-<div id="hoja"><div id="hojaCuerpo"></div><p class="nota" id="hojaNota" hidden></p><div class="acc"><button type="button" class="sec" id="hojaCerrar">Cerrar</button><button type="button" id="hojaCopiar">Copiar</button><button type="button" id="hojaPrint">Imprimir</button></div></div>
+<div id="hoja"><div id="hojaCuerpo"></div><p class="nota" id="hojaNota" hidden></p><div class="acc"><button type="button" class="sec" id="hojaCerrar">Cerrar</button><button type="button" id="hojaCopiar">Copiar</button><button type="button" id="hojaPrint">PDF</button></div></div>
 <div class="pie"><div class="wrap">
   <p id="estado"></p>
   <button type="button" id="expHoy">Exportar</button>
@@ -3455,17 +3455,6 @@ html.noche ::placeholder{color:#8C9391}
     hoja.classList.remove('abierta');
   });
 
-  document.getElementById('hojaPrint').addEventListener('click', function(){
-    try { window.print(); }
-    catch(e){ nota.hidden = false; nota.textContent = 'Este visor no deja imprimir. Abre el archivo en Safari o Chrome y usa Imprimir, o copia la lista.'; }
-    setTimeout(function(){
-      if (document.visibilityState === 'visible' && nota.hidden){
-        nota.hidden = false;
-        nota.textContent = 'Si no se abrió la pantalla de imprimir, el visor la bloquea. Abre el archivo en Safari o Chrome, o usa Copiar.';
-      }
-    }, 1200);
-  });
-
   document.getElementById('hojaCopiar').addEventListener('click', function(){
     var ok = false;
     try {
@@ -3485,6 +3474,64 @@ html.noche ::placeholder{color:#8C9391}
     }
     nota.hidden = false;
     nota.textContent = ok ? 'Lista copiada. Pégala donde quieras.' : 'Selecciona el texto del recuadro y cópialo a mano.';
+  });
+})();
+</script>
+<script>
+(function(){
+  /* PDF hecho dentro de la app: imprimir no funciona al abrirla desde el icono del iPhone */
+  var hoja = document.getElementById('hoja'), cuerpo = document.getElementById('hojaCuerpo'), nota = document.getElementById('hojaNota');
+  var AN = 595, AL = 842, MX = 48, AB = 60, lienzo = document.createElement('canvas').getContext('2d');
+  function ancho(t, tam, neg){ lienzo.font = (neg ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return lienzo.measureText(t).width * tam / 100; }
+  function limpio(t){ return String(t).replace(/\s+/g, ' ').trim().replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"'); }
+  function bytes(t){ return limpio(t).split('').map(function(c){ var n = c === '€' ? 128 : c.charCodeAt(0); if (n > 255) n = 63; return (c === '(' || c === ')' || c === '\\' ? '\\' : '') + String.fromCharCode(n); }).join(''); }
+  function parte(t, tam, neg, max){
+    var r = [], l = ''; limpio(t).split(' ').forEach(function(p){ var x = l ? l + ' ' + p : p; if (l && ancho(x, tam, neg) > max){ r.push(l); l = p; } else l = x; }); r.push(l); return r;
+  }
+  window.kalPDF = function(raiz){
+    var P = [], o, y;
+    function nueva(){ o = []; P.push(o); y = AL - 56; }
+    function pon(t, x, tam, neg, gris){ o.push('BT /F' + (neg ? 2 : 1) + ' ' + tam + ' Tf ' + (gris ? '0.35 g' : '0 g') + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ' Td (' + bytes(t) + ') Tj ET'); }
+    function cabe(h){ if (y - h < AB) nueva(); }
+    function bloque(t, tam, neg, gris, salto){ parte(t, tam, neg, AN - 2 * MX).forEach(function(l){ cabe(tam); pon(l, MX, tam, neg, gris); y -= salto; }); }
+    nueva();
+    [].forEach.call(raiz.children, function(e){
+      if (e.tagName === 'H1') { bloque(e.textContent, 20, true, false, 22); }
+      else if (e.tagName === 'H2'){ y -= 12; cabe(46); bloque(e.textContent, 13, true, false, 16); y += 10; o.push('0.6 G 0.7 w ' + MX + ' ' + y.toFixed(1) + ' m ' + (AN - MX) + ' ' + y.toFixed(1) + ' l S'); y -= 17; }
+      else if (e.classList.contains('l') && e.children.length > 1){
+        var d = limpio(e.children[1].textContent), w = ancho(d, 12, true), L = parte(e.children[0].textContent, 12, false, AN - 2 * MX - w - 16);
+        cabe(L.length * 15); if (d) pon(d, AN - MX - w, 12, true); L.forEach(function(l){ pon(l, MX, 12, false); y -= 15; }); y -= 4;
+      }
+      else { bloque(e.textContent, 11, false, true, 14); y -= 4; }
+    });
+    var ob = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Count ' + P.length + ' /Kids [' + P.map(function(x, i){ return (5 + i * 2) + ' 0 R'; }).join(' ') + '] >>',
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
+    P.forEach(function(x, i){
+      if (P.length > 1) x.push('BT /F1 9 Tf 0.35 g ' + MX + ' 32 Td (' + bytes('Página ' + (i + 1) + ' de ' + P.length) + ') Tj ET');
+      var s = x.join('\n');
+      ob.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + AN + ' ' + AL + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + (6 + i * 2) + ' 0 R >>');
+      ob.push('<< /Length ' + s.length + ' >>\nstream\n' + s + '\nendstream');
+    });
+    var t = '%PDF-1.4\n', pos = ob.map(function(x, i){ var p = t.length; t += (i + 1) + ' 0 obj\n' + x + '\nendobj\n'; return p; }), xr = t.length;
+    t += 'xref\n0 ' + (ob.length + 1) + '\n0000000000 65535 f \n' + pos.map(function(p){ return ('0000000000' + p).slice(-10) + ' 00000 n \n'; }).join('') + 'trailer\n<< /Size ' + (ob.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xr + '\n%%EOF';
+    var b = new Uint8Array(t.length); for (var i = 0; i < t.length; i++) b[i] = t.charCodeAt(i);
+    return b;
+  };
+  function nombre(){
+    var h = cuerpo.querySelector('h1'), d = new Date(), f = cuerpo.querySelector('.fecha'), pv = f && f.textContent.indexOf(' · ') > 0 && h && /Pedido/.test(h.textContent) ? ' ' + f.textContent.split(' · ')[0] : '';
+    return ((h ? h.textContent : 'KALETA') + pv).replace(/[^0-9A-Za-zÀ-ÿ ]/g, ' ').replace(/\s+/g, ' ').trim() + ' ' + d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + '.pdf';
+  }
+  function avisa(t){ nota.hidden = false; nota.textContent = t; }
+  function baja(b, n){
+    var u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = n; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(u); }, 60000); avisa('PDF descargado. Míralo en Descargas, en la app Archivos.');
+  }
+  document.getElementById('hojaPrint').addEventListener('click', function(){
+    var b, n = nombre(), f = null; nota.hidden = true;
+    try { b = new Blob([window.kalPDF(cuerpo)], { type:'application/pdf' }); } catch(e){ avisa('No se ha podido hacer el PDF. Usa Copiar.'); return; }
+    try { f = new File([b], n, { type:'application/pdf' }); if (!(navigator.canShare && navigator.share && navigator.canShare({ files:[f] }))) f = null; } catch(e){ f = null; }
+    if (!f){ baja(b, n); return; }
+    navigator.share({ files:[f] }).catch(function(e){ if (!e || e.name !== 'AbortError') baja(b, n); });
   });
 })();
 </script>
@@ -5732,8 +5779,8 @@ html.noche ::placeholder{color:#8C9391}
     $('pdBase').innerHTML = pv.dias ? 'Previsión: <b>' + pv.tot + ' platos</b>. Sale de lo vendido en ' + K.corto(pv.dias) + ' días abiertos.' + (pv.fuera ? ' No cuentan ' + K.corto(pv.fuera) + ' vendidos sin ficha o sin sabor.' : '') : 'No hay ventas guardadas. Pon la previsión a mano.';
     $('pdRes').innerHTML = '<div class="itot"><div class="g"><span>Pedido marcado</span><span>' + K.eur(T.t) + '</span></div><div><span>Productos marcados</span><span>' + T.n + '</span></div>' + (T.sin ? '<div><span>Sin precio, no suman</span><span>' + T.sin + '</span></div>' : '') + (sc ? '<div><span>Sin contar y sin marcar</span><span>' + sc + '</span></div>' : '') + '</div>' +
       '<p class="iayuda">Último recuento: ' + esc(K.fecha(K.fechaRecuento()) || 'sin fecha') + '. Lo vendido después baja solo si lo descuentas en Ventas.' + (sc ? ' Lo que no está contado sale sin marcar: mira si queda, pon lo que hay o márcalo.' : '') + '</p>' +
-      '<div class="pdg">' + (P.length ? '<h2><span>Ya pedido, sin llegar</span></h2>' + P.map(function(o){ return '<div class="pcam"><b>' + esc(o.pv) + '</b><small>Pedido el ' + esc(K.fecha(o.f)) + '</small><p>' + o.l.map(function(x){ var i = K.uno(x[0]); return i ? esc(i.n) + ': ' + esc(envase(i, x[1])) : ''; }).filter(Boolean).join('<br>') + '</p><button type="button" class="sec" data-llega="' + o.k + '">Ha llegado sin albarán</button><button type="button" class="quitar" data-quita="' + o.k + '">No va a llegar, quitarlo</button></div>'; }).join('') : '') +
-      (T.n ? '<button type="button" class="sec" id="pdToda">Ver y copiar toda la compra</button>' : '') + G.map(function(g){ var s = suma(g.l); return '<h2><span>' + esc(g.p) + '</span><span>' + (s.n ? K.eur(s.t) : '') + '</span></h2>' + g.l.map(fila).join('') + (s.n ? '<button type="button" class="sec" data-ver="' + esc(g.p) + '">Ver y copiar este pedido</button><button type="button" class="vbt" data-hecho="' + esc(g.p) + '">Marcar como pedido</button>' : ''); }).join('') +
+      '<div class="pdg">' + (T.n || P.length ? '<button type="button" class="sec" id="pdToda">Toda la compra: PDF o copiar</button>' : '') + (P.length ? '<h2><span>Ya pedido, sin llegar</span></h2>' + P.map(function(o){ return '<div class="pcam"><b>' + esc(o.pv) + '</b><small>Pedido el ' + esc(K.fecha(o.f)) + '</small><p>' + o.l.map(function(x){ var i = K.uno(x[0]); return i ? esc(i.n) + ': ' + esc(envase(i, x[1])) : ''; }).filter(Boolean).join('<br>') + '</p><button type="button" class="sec" data-verped="' + o.k + '">Este pedido: PDF o copiar</button><button type="button" class="sec" data-llega="' + o.k + '">Ha llegado sin albarán</button><button type="button" class="quitar" data-quita="' + o.k + '">No va a llegar, quitarlo</button></div>'; }).join('') : '') +
+      G.map(function(g){ var s = suma(g.l); return '<h2><span>' + esc(g.p) + '</span><span>' + (s.n ? K.eur(s.t) : '') + '</span></h2>' + g.l.map(fila).join('') + (s.n ? '<button type="button" class="sec" data-ver="' + esc(g.p) + '">Este pedido: PDF o copiar</button><button type="button" class="vbt" data-hecho="' + esc(g.p) + '">Marcar como pedido</button>' : ''); }).join('') +
       (r.l.length ? '' : '<p class="iayuda">No falta nada para esta previsión.</p>') +
       (r.sinRec.length ? '<h2>Elaboraciones sin receta</h2><p class="iayuda">Hacen falta, pero no sé qué ingredientes pedir.</p>' + r.sinRec.map(function(x){ return '<div class="vpl"><span>' + esc(x.i.n) + '</span><b>' + cant(x.i, x.q) + '</b></div>'; }).join('') : '') +
       (Object.keys(r.hecho).length ? '<details><summary>Lo que hay que elaborar para llegar</summary>' + Object.keys(r.hecho).map(K.uno).sort(function(a, b){ return a.n.localeCompare(b.n, 'es'); }).map(function(i){ return '<div class="vpl"><span>' + esc(i.n) + '</span><b>' + cant(i, r.hecho[i.id]) + '</b></div>'; }).join('') + '</details>' : '') +
@@ -5804,8 +5851,10 @@ html.noche ::placeholder{color:#8C9391}
   caja.addEventListener('input', function(e){
     if (e.target.id === 'pdBusca') pintaMano();
   });
-  function texto(p, l){
-    return 'PEDIDO KALETA\n' + p + '\n' + K.fecha(K.hoy()) + '\n\n' + l.map(function(x){ return '- ' + x.i.n + ': ' + envase(x.i, x.n); }).join('\n') + '\n';
+  function delPed(o){ return o.l.map(function(x){ var i = K.uno(x[0]); return i && { i:i, n:x[1], on:true }; }).filter(Boolean); }
+  function pie(t){ return '<h2>Importe sin IVA: ' + K.eur(t.t) + (t.sin ? '. Faltan ' + t.sin + (t.sin === 1 ? ' precio' : ' precios') : '') + '</h2>'; }
+  function texto(p, l, f){
+    return 'PEDIDO KALETA\n' + p + '\n' + K.fecha(f || K.hoy()) + '\n\n' + l.map(function(x){ return '- ' + x.i.n + ': ' + envase(x.i, x.n); }).join('\n') + '\n';
   }
   function delProv(p){ var r = calcula(cfg(), prevision(cfg())); return r.l.filter(function(x){ return prov(x.i) === p && x.on && x.n > 0; }); }
   caja.addEventListener('click', function(e){
@@ -5818,6 +5867,10 @@ html.noche ::placeholder{color:#8C9391}
     else if (s.ver){
       var l = delProv(s.ver), t = suma(l);
       window.kalAbrirHoja('<h1>KALETA · Pedido</h1><p class="fecha">' + esc(s.ver) + ' · ' + esc(K.fecha(K.hoy())) + '</p>' + lin(l) + '<h2>Importe sin IVA: ' + K.eur(t.t) + (t.sin ? '. Faltan ' + t.sin + ' precios' : '') + '</h2>', texto(s.ver, l));
+    }
+    else if (s.verped){
+      var o1 = pedidos().filter(function(x){ return x.k === s.verped; })[0]; if (!o1) return; var lp = delPed(o1), tp = suma(lp);
+      window.kalAbrirHoja('<h1>KALETA · Pedido</h1><p class="fecha">' + esc(o1.pv) + ' · ' + esc(K.fecha(o1.f)) + '</p>' + lin(lp) + pie(tp), texto(o1.pv, lp, o1.f));
     }
     else if (s.hecho){
       var h = delProv(s.hecho); if (!h.length) return;
@@ -5832,10 +5885,13 @@ html.noche ::placeholder{color:#8C9391}
     else if (b.id === 'pdLimpia') window.kalPregunta('Se quitan las cantidades que has cambiado a mano. Los días se quedan. ¿Sigo?', function(){ c.u = {}; c.e = {}; c.on = {}; guarda(c); });
   });
   function lin(l){ return l.map(function(x){ return '<div class="l"><span>' + esc(x.i.n) + '</span><span>' + esc(envase(x.i, x.n)) + '</span></div>'; }).join(''); }
+  /* toda la compra: lo que ya se ha pedido y lo que queda marcado por pedir */
   function toda(){
-    var r = calcula(cfg(), prevision(cfg())), l = r.l.filter(function(x){ return x.on && x.n > 0; }), t = suma(l), G = grupos({ l:l });
-    window.kalAbrirHoja('<h1>KALETA · Compra</h1><p class="fecha">' + esc(K.fecha(K.hoy())) + '</p>' + G.map(function(g){ return '<h2>' + esc(g.p) + '</h2>' + lin(g.l); }).join('') + '<h2>Importe sin IVA: ' + K.eur(t.t) + (t.sin ? '. Faltan ' + t.sin + ' precios' : '') + '</h2>',
-      'COMPRA KALETA\n' + K.fecha(K.hoy()) + '\n' + G.map(function(g){ return '\n' + g.p.toUpperCase() + '\n' + g.l.map(function(x){ return '- ' + x.i.n + ': ' + envase(x.i, x.n); }).join('\n') + '\n'; }).join(''));
+    var r = calcula(cfg(), prevision(cfg())), l = r.l.filter(function(x){ return x.on && x.n > 0; }), P = pedidos(), S = [], T = [];
+    P.forEach(function(o){ var x = delPed(o); if (x.length){ T = T.concat(x); S.push({ t:o.pv + ', pedido el ' + K.fecha(o.f), l:x }); } });
+    grupos({ l:l }).forEach(function(g){ T = T.concat(g.l); S.push({ t:g.p + (P.length ? ', por pedir' : ''), l:g.l }); });
+    window.kalAbrirHoja('<h1>KALETA · Compra</h1><p class="fecha">' + esc(K.fecha(K.hoy())) + '</p>' + S.map(function(g){ return '<h2>' + esc(g.t) + '</h2>' + lin(g.l); }).join('') + pie(suma(T)),
+      'COMPRA KALETA\n' + K.fecha(K.hoy()) + '\n' + S.map(function(g){ return '\n' + g.t.toUpperCase() + '\n' + g.l.map(function(x){ return '- ' + x.i.n + ': ' + envase(x.i, x.n); }).join('\n') + '\n'; }).join(''));
   }
   function llega(k){
     var o = K.campo('_ped', k); if (!o) return;
