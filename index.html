@@ -631,6 +631,8 @@
   #rEd{ padding-top:calc(14px + env(safe-area-inset-top)); }
   .buscador{ top:env(safe-area-inset-top); }
   body::before{ content:""; position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top); z-index:160; background:#F4F4F4; pointer-events:none; }
+  .pf .pt small.ex{ font-size:15px; color:#1A1A1A; margin-top:3px; } .pf .pt small.ex b{ font-size:15px; font-weight:700; color:inherit; }
+  .pf .pt small.ex.cero{ color:#8E3320; } .pf .pt small.ex.sc{ color:#6B5200; }
 @media screen{
 html.noche{color-scheme:dark;--papel:#141716;--alto:#1F2423;--tinta:#ECEAE4;--suave:#A9B0AE;--mar:#5CC4BA;--brasa:#EE9077;--linea:#3A4241;--hecho:#959C9A}
 html.noche{background:#141716}
@@ -919,6 +921,10 @@ html.noche #inicio .grp i{color:#5CC4BA}
 html.noche .modTabs button{color:#A9B0AE;background:none;border:0;border-bottom:3px solid transparent}
 html.noche .modTabs button[aria-current="true"]{color:#5CC4BA;border-bottom-color:#3FA69C}
 html.noche body::before{background:#141716}
+html.noche .pf .pt small.ex{color:#ECEAE4}
+html.noche .pf .pt small.ex b{color:inherit}
+html.noche .pf .pt small.ex.cero{color:#EE9077}
+html.noche .pf .pt small.ex.sc{color:#F0D67A}
 html.noche body .fila input:checked ~ .caja,html.noche body #compras .chk input:checked ~ .caja,html.noche body .fila-sel input:checked ~ .caja{background:#2A8C84;border-color:#2A8C84}
 html.noche [style*="#8E3320"],html.noche [style*="rgb(142, 51, 32)"]{color:#EE9077 !important}
 html.noche [style*="color: rgb(42, 140, 132)"]{color:#5CC4BA !important}
@@ -4237,8 +4243,16 @@ html.noche ::placeholder{color:#8C9391}
     pon:pon, guarda:guarda,
     claves:function(id){ return Object.keys(D.ov[id] || {}); },
     anota:function(m){ m.ts = Date.now(); m.u = 'v' + m.ts + Math.floor(Math.random()*1e6); m.id = ''; m.f = hoy(); D.mov.push(m); },
+    cuando:function(id, c){ var o = D.ov[id]; return o && o[c] ? o[c][1] : 0; },
     anula:function(u){ D.mov.forEach(function(m){ if (m.u === u) m.x = 1; }); }, preparar:preparar, aplicar:aplicar, movs:movs, alCambiar:function(f){ oyentes.push(f); },
     fechaRecuento:function(){ lista(); return D.ov._ && D.ov._.fecha ? D.ov._.fecha[0] : (fechaISO(V.fecha) || V.fecha || '2026-12-19'); } };
+  /* recuento del 21 dic, dictado por Angel: entra una sola vez en cada teléfono y se sincroniza */
+  (function(){
+    if (window.KALTEST || D.ov._ && D.ov._.r21) return;
+    var R = { 'i49':934.5, 'c-carnes:14':898, 's-tartar':641.5, 'i19':7 };
+    Object.keys(R).forEach(function(id){ if (porId[id] || uno(id)) pon(id, { q:R[id] }); });
+    pon('_', { r21:'2026-12-21' }); D.mov.push({ u:'r21', id:'r21', t:'recuento', f:'2026-12-21', ref:'Ventresca curada, oreja, tartar y tataki', n:4, ts:Date.now() }); guarda();
+  })();
   aCompras();
 })();
 </script>
@@ -5381,7 +5395,8 @@ html.noche ::placeholder{color:#8C9391}
   }
   window.kalExplota = function(i, f, uds){ return i ? explota({}, { i:i, f:f }) : explota(uds); };
   window.kalPeriodos = function(){ return periodos(); };
-  var BASEP = {"dic1":{"d":"2026-12-01","h":"2026-12-13","o":"Comandas","uds":{"p1":59,"p3":38,"p15":44,"p2":30,"p0":29,"p16":24,"p4":27,"p17":17,"p13":16,"p19":13,"p18":12,"p26":14,"p27":12,"p10":19,"p6":10,"p11":9,"p24":8,"p22s3":8,"p14":4,"p25":4,"p9":8,"p8":1,"p12":9,"p28":4,"p23":6,"p20s1":4,"p7":7,"p20s2":6,"p22s4":2,"p20s3":4,"p20s0":1,"p30":1,"p21s2":11,"p21s3":8,"p21s1":5,"p21s0":2,"p5":8,"p32":8},"sin":[{"n":"Pan extra","e":4.5,"u":3},{"n":"Carpaccio","e":48,"u":2},{"n":"Unidad alcachofa","e":14,"u":2},{"n":"Croquetas de queso","e":14,"u":1}],"otros":[{"n":"Media de croquetas, sin sabor apuntado","pvp":8,"c":2.17,"u":2}]}};
+  var BASEP = {"dic1":{"d":"2026-12-01","h":"2026-12-13","o":"Comandas","uds":{"p1":59,"p3":38,"p15":44,"p2":30,"p0":29,"p16":24,"p4":27,"p17":17,"p13":16,"p19":13,"p18":12,"p26":14,"p27":12,"p10":19,"p6":10,"p11":9,"p24":8,"p22s3":8,"p14":4,"p25":4,"p9":8,"p8":1,"p12":9,"p28":4,"p23":6,"p20s1":4,"p7":7,"p20s2":6,"p22s4":2,"p20s3":4,"p20s0":1,"p30":1,"p21s2":11,"p21s3":8,"p21s1":5,"p21s0":2,"p5":8,"p32":8},"sin":[{"n":"Pan extra","e":4.5,"u":3},{"n":"Carpaccio","e":48,"u":2},{"n":"Unidad alcachofa","e":14,"u":2},{"n":"Croquetas de queso","e":14,"u":1}],"otros":[{"n":"Media de croquetas, sin sabor apuntado","pvp":8,"c":2.17,"u":2}]},"dic2":{"d":"2026-12-18","h":"2026-12-19","o":"Comandas","uds":{"p1":4,"p29":3,"p2":5,"p12":4,"p20s2":1,"p17":4,"p4":6,"p27":1,"p16":3,"p3":2,"p24":1,"p21s2":1,"p21s3":1,"p0":4,"p10":1,"p15":3,"p19":2,"p28":1,"p31":1,"p7":1,"p9":3,"p22s3":1,"p26":1,"p13":1,"p30":1},"sin":[{"n":"Calamares","e":16.5,"u":3},{"n":"Pan extra","e":3.0,"u":2}],"otros":[{"n":"Media de croquetas, sin sabor apuntado","pvp":8,"c":2.17,"u":3}]},"dic3":{"d":"2026-12-20","h":"2026-12-20","o":"Comandas","uds":{"p4":1,"p3":1,"p31":1,"p28":1,"p1":1,"p20s2":1,"p15":3,"p12":2,"p30":1,"p16":1,"p26":1,"p18":1,"p29":3,"p24":1,"p17":2,"p5":1,"p32":1,"p6":1},"sin":[{"n":"Calamares","e":22.0,"u":4}],"otros":[]}};
+  if (window.KALTEST) BASEP = { dic1:BASEP.dic1 };
   /* PERIODOS GUARDADOS: cada uno en su campo de '_v', para que dos telefonos no se pisen */
   function periodos(){
     var l = [], vis = {};
@@ -5428,13 +5443,15 @@ html.noche ::placeholder{color:#8C9391}
     var sem = nom(p), D = p, X = explota(p.uds); if (!X.n){ window.kalAviso('En ese periodo no hay platos con ficha.'); return; }
     sheet = { X:X, sem:sem, k:k };
     var f = Object.keys(X.st).map(function(id){ var o = K.uno(id); return { o:o, q:K.red(X.st[id], 2), s:o.q - X.st[id] }; }).filter(function(r){ return r.s > 1e-6; }).sort(function(a, b){ return (a.q < 0 ? 0 : 1) - (b.q < 0 ? 0 : 1) || a.o.n.localeCompare(b.o.n, 'es'); });
-    sheet.f = f; var neg = f.filter(function(r){ return r.q < 0; }).length, val = f.reduce(function(s, r){ return s + (K.coste(r.o) || 0) * r.s; }, 0);
+    var fin = new Date(p.h + 'T23:59:59').getTime(), tarde = f.filter(function(r){ return K.cuando(r.o.id, 'q') > fin; }); f = f.filter(function(r){ return tarde.indexOf(r) < 0; });
+        sheet.f = f; var neg = f.filter(function(r){ return r.q < 0; }).length, val = f.reduce(function(s, r){ return s + (K.coste(r.o) || 0) * r.s; }, 0);
     function lis(m){ return Object.keys(m).map(function(id){ return K.uno(id); }).sort(function(a, b){ return a.n.localeCompare(b.n, 'es'); }).map(function(o){ return '<tr><td>' + esc(o.n) + '</td><td>' + cant(o, m[o.id]) + '</td></tr>'; }).join(''); }
     ed.innerHTML = '<h2>Revisa antes de descontar</h2><p class="franja">VENTAS · ' + esc(sem) + '</p><div class="caj"><span>Platos vendidos</span><b>' + X.tot + '</b><span>Productos que bajan</span><b>' + f.length + '</b><span>Valor que sale</span><b>' + K.eur(val) + '</b></div>' +
       '<p class="ayu">El último recuento es del ' + esc(K.fecha(K.fechaRecuento()) || 'día que falta por poner') + '. Descuenta solo ventas de después de ese recuento.</p>' +
       (neg ? '<p class="tx"><b class="neg">' + neg + (neg === 1 ? ' producto queda' : ' productos quedan') + ' por debajo de cero.</b> Falta meter un albarán, o el recuento no estaba completo.</p>' : '') +
       (f.length ? '<h3>Lo que baja</h3><table class="tabl"><tbody>' + f.map(function(r){ return '<tr><td>' + esc(r.o.n) + '<small>Había ' + cant(r.o, r.o.q) + ', salen ' + cant(r.o, r.s) + '</small></td><td' + (r.q < 0 ? ' class="neg"' : '') + '>' + cant(r.o, r.q) + '</td></tr>'; }).join('') + '</tbody></table>' : '') +
       (Object.keys(X.hecho).length ? '<h3>Elaboraciones que no llegaban</h3><p class="ayu">No había bastante hecho. Esta parte se ha sacado de sus ingredientes.</p><table class="tabl"><tbody>' + lis(X.hecho) + '</tbody></table>' : '') +
+      (tarde.length ? '<h3>Contados después, no bajan</h3><p class="ayu">Se contaron después de estas ventas. Lo que hay ya lo tiene en cuenta.</p><p class="tx">' + esc(tarde.map(function(r){ return r.o.n; }).join(', ')) + '</p>' : '') +
       (Object.keys(X.sin).length ? '<h3>Sin contar, no bajan</h3><p class="ayu">Se han gastado, pero no tienen existencia puesta en Insumos.</p><table class="tabl"><tbody>' + lis(X.sin) + '</tbody></table>' : '') +
       (X.mano.length ? '<h3>Escritos a mano, no bajan</h3><p class="tx">' + esc(X.mano.join(', ')) + '</p>' : '') +
       ((D.sin || []).length ? '<h3>Ventas sin plato</h3><p class="tx">' + esc(D.sin.map(function(s){ return s.n + ' (' + s.u + ')'; }).join(', ')) + '</p>' : '') +
@@ -5766,9 +5783,8 @@ html.noche ::placeholder{color:#8C9391}
   function fila(x){
     var i = x.i, v = imp(x), t = [];
     if (x.nada) t.push('La previsión no lo pide'); else if (x.mano) t.push('Añadido a mano'); else t.push((x.cont ? 'Faltan ' : 'Hacen falta ') + cant(i, x.q));
-    if (!x.cont) t.push('sin contar'); else if (i.q > 0) t.push('hay ' + cant(i, i.q));
     if (x.vi) t.push('ya pedido ' + envase(i, x.vi));
-    return '<div class="pf' + (x.on ? '' : ' no') + '"><label class="pk"><input type="checkbox" data-on="' + esc(i.id) + '"' + (x.on ? ' checked' : '') + ' aria-label="Pedir ' + esc(i.n) + '"></label><div class="pt"><b>' + esc(i.n) + '</b><small>' + t.join(', ') + '</small>' +
+    return '<div class="pf' + (x.on ? '' : ' no') + '"><label class="pk"><input type="checkbox" data-on="' + esc(i.id) + '"' + (x.on ? ' checked' : '') + ' aria-label="Pedir ' + esc(i.n) + '"></label><div class="pt"><b>' + esc(i.n) + '</b><small class="ex' + (x.cont ? i.q > 0 ? '' : ' cero' : ' sc') + '">En cámara: <b>' + (x.cont ? i.q > 0 ? cant(i, i.q) : 'no queda' : 'sin contar') + '</b></small><small>' + t.join(', ') + '</small>' +
       (x.cont ? '' : '<button type="button" class="pc" data-cuenta="' + esc(i.id) + '">Poner lo que hay</button>') +
       (x.cu ? '' : '<small class="av">Falta cuánto trae: ' + esc(i.env || 'envase') + '. Pon tú la cantidad.</small>') + '</div>' +
       '<div class="pn"><div><button type="button" data-baja="' + esc(i.id) + '" aria-label="Uno menos">−</button><b>' + K.corto(x.n) + '</b><button type="button" data-sube="' + esc(i.id) + '" aria-label="Uno más">+</button></div><small>' + esc(envase(i, x.n || 1).replace(/^\S+ /, '')) + '</small><small class="im">' + (v == null ? 'pedir precio' : K.eur(x.n ? v : i.pe)) + '</small></div></div>';
