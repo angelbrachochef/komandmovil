@@ -4253,6 +4253,27 @@ html.noche ::placeholder{color:#8C9391}
     Object.keys(R).forEach(function(id){ if (porId[id] || uno(id)) pon(id, { q:R[id] }); });
     pon('_', { r21:'2026-12-21' }); D.mov.push({ u:'r21', id:'r21', t:'recuento', f:'2026-12-21', ref:'Ventresca curada, oreja, tartar y tataki', n:4, ts:Date.now() }); guarda();
   })();
+  /* recuento del 24 dic: 17 tatakis, dicho por Angel */
+  (function(){
+    if (window.KALTEST || D.ov._ && D.ov._.r24) return;
+    pon('i19', { q:17 }); pon('_', { r24:'2026-12-24' });
+    D.mov.push({ u:'r24', id:'r24', t:'recuento', f:'2026-12-24', ref:'Tataki', n:1, ts:Date.now() }); guarda();
+  })();
+  /* albaranes del 22 y 23 dic: entran una sola vez, después de bajar lo del otro teléfono */
+  var ALB = [{"id": "alb-fs-63739", "t": "entrada", "f": "2026-12-23", "ref": "Frutas Segura, factura F-63.739", "l": [{"id": "a-ajetes", "q": 1.23, "u": "kg", "p": 2.5}, {"id": "c-fyv:15", "q": 1.23, "u": "kg", "p": 3.3}, {"id": "c-fyv:17", "q": 2.5, "u": "kg", "p": 1.25}, {"id": "c-fyv:20", "q": 2, "u": "kg", "p": 1.5}, {"id": "a-limon", "q": 1.25, "u": "kg", "p": 1.6}, {"id": "a-zanahoria", "q": 1.17, "u": "kg", "p": 1.2}]}, {"id": "alb-jcm-A3815", "t": "entrada", "f": "2026-12-23", "ref": "JC Mackintosh, factura A3815", "l": [{"id": "c-carnes:0", "q": 4.65, "u": "kg", "p": 28.1054}]}, {"id": "alb-mk-274443909", "t": "entrada", "f": "2026-12-22", "ref": "Makro, albarán 9-274443909", "l": [{"id": "c-lacteos:8", "q": 30, "u": "ud", "p": 0.271}, {"id": "c-lacteos:4", "q": 1.25, "u": "kg", "p": 27.94}, {"id": "c-lacteos:3", "q": 2.285, "u": "kg", "p": 19.75}, {"id": "c-fyv:1", "q": 40, "u": "ud", "p": 0.945}, {"id": "c-carnes:14", "q": 1.9, "u": "kg", "p": 7.7105}, {"id": "c-carnes:5", "q": 0.68, "u": "kg", "p": 21.8824}, {"id": "c-fyv:7", "q": 0.125, "u": "kg", "p": 19.92}, {"id": "a-aceineg", "q": 0.78, "u": "kg", "p": 16.5385}, {"id": "c-salsas:14", "q": 0.58, "u": "kg", "p": 11.8966}, {"id": "c-secos:9", "q": 2, "u": "kg", "p": 5.225}]}, {"id": "alb-pk-2026006849", "t": "entrada", "f": "2026-12-22", "ref": "Picking, albarán 2026006849", "l": [{"id": "c-carnes:12", "q": 24, "u": "ud", "p": 2.07}, {"id": "c-menu:0", "q": 100, "u": "ud", "p": 0.572917}]}];
+  window.kalAlbaranes = function(){
+    if (window.KALTEST) return [];
+    var hecho = [];
+    ALB.forEach(function(c){
+      if (movs().some(function(m){ return m.id === c.id; })) return;
+      c = JSON.parse(JSON.stringify(c));
+      c.l.forEach(function(l){ var o = l.id && uno(l.id); if (o && !esNum(o.q)) delete l.q; });
+      var P = preparar(JSON.stringify(c)); if (P.err){ hecho.push(c.ref + ': ' + P.err); return; }
+      aplicar(P); hecho.push(c.ref);
+    });
+    if (hecho.length) cambio();
+    return hecho;
+  };
   aCompras();
 })();
 </script>
@@ -6027,6 +6048,7 @@ html.noche ::placeholder{color:#8C9391}
           else recargar = true;
         });
         if (!vista && sin[INSUMOS]) subir(INSUMOS, local(INSUMOS));
+        if (window.kalAlbaranes && window.kalAlbaranes().length) subir(INSUMOS, local(INSUMOS));
         quizaRecarga();
       })
       .catch(function(){ marca('sin conexión'); });
