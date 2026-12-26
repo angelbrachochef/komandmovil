@@ -4222,7 +4222,7 @@ html.noche ::placeholder{color:#8C9391}
         var base = i.id in q ? q[i.id] : (esNum(i.q) ? i.q : 0), d = x.v * k;
         if (c.t === 'recuento') base = visto[i.id] ? base + d : d;
         else base += c.t === 'salida' ? -d : d;
-        visto[i.id] = 1; q[i.id] = red(base, 3); campos.q = q[i.id];
+        visto[i.id] = 1; q[i.id] = red(base, 3); campos.q = q[i.id]; if (c.t === 'recuento') campos.rc = f;
       }
       pon(i.id, campos);
     });
@@ -4250,13 +4250,13 @@ html.noche ::placeholder{color:#8C9391}
   (function(){
     if (window.KALTEST || D.ov._ && D.ov._.r21) return;
     var R = { 'i49':934.5, 'c-carnes:14':898, 's-tartar':641.5, 'i19':7 };
-    Object.keys(R).forEach(function(id){ if (porId[id] || uno(id)) pon(id, { q:R[id] }); });
+    Object.keys(R).forEach(function(id){ if (porId[id] || uno(id)) pon(id, { q:R[id], rc:'2026-12-21' }); });
     pon('_', { r21:'2026-12-21' }); D.mov.push({ u:'r21', id:'r21', t:'recuento', f:'2026-12-21', ref:'Ventresca curada, oreja, tartar y tataki', n:4, ts:Date.now() }); guarda();
   })();
   /* recuento del 24 dic: 17 tatakis, dicho por Angel */
   (function(){
     if (window.KALTEST || D.ov._ && D.ov._.r24) return;
-    pon('i19', { q:17 }); pon('_', { r24:'2026-12-24' });
+    pon('i19', { q:17, rc:'2026-12-24' }); pon('_', { r24:'2026-12-24' });
     D.mov.push({ u:'r24', id:'r24', t:'recuento', f:'2026-12-24', ref:'Tataki', n:1, ts:Date.now() }); guarda();
   })();
   /* albaranes del 22 y 23 dic: entran una sola vez, después de bajar lo del otro teléfono */
@@ -5416,7 +5416,7 @@ html.noche ::placeholder{color:#8C9391}
   }
   window.kalExplota = function(i, f, uds){ return i ? explota({}, { i:i, f:f }) : explota(uds); };
   window.kalPeriodos = function(){ return periodos(); };
-  var BASEP = {"dic1":{"d":"2026-12-01","h":"2026-12-13","o":"Comandas","uds":{"p1":59,"p3":38,"p15":44,"p2":30,"p0":29,"p16":24,"p4":27,"p17":17,"p13":16,"p19":13,"p18":12,"p26":14,"p27":12,"p10":19,"p6":10,"p11":9,"p24":8,"p22s3":8,"p14":4,"p25":4,"p9":8,"p8":1,"p12":9,"p28":4,"p23":6,"p20s1":4,"p7":7,"p20s2":6,"p22s4":2,"p20s3":4,"p20s0":1,"p30":1,"p21s2":11,"p21s3":8,"p21s1":5,"p21s0":2,"p5":8,"p32":8},"sin":[{"n":"Pan extra","e":4.5,"u":3},{"n":"Carpaccio","e":48,"u":2},{"n":"Unidad alcachofa","e":14,"u":2},{"n":"Croquetas de queso","e":14,"u":1}],"otros":[{"n":"Media de croquetas, sin sabor apuntado","pvp":8,"c":2.17,"u":2}]},"dic2":{"d":"2026-12-18","h":"2026-12-19","o":"Comandas","uds":{"p1":4,"p29":3,"p2":5,"p12":4,"p20s2":1,"p17":4,"p4":6,"p27":1,"p16":3,"p3":2,"p24":1,"p21s2":1,"p21s3":1,"p0":4,"p10":1,"p15":3,"p19":2,"p28":1,"p31":1,"p7":1,"p9":3,"p22s3":1,"p26":1,"p13":1,"p30":1},"sin":[{"n":"Calamares","e":16.5,"u":3},{"n":"Pan extra","e":3.0,"u":2}],"otros":[{"n":"Media de croquetas, sin sabor apuntado","pvp":8,"c":2.17,"u":3}]},"dic3":{"d":"2026-12-20","h":"2026-12-20","o":"Comandas","uds":{"p4":1,"p3":1,"p31":1,"p28":1,"p1":1,"p20s2":1,"p15":3,"p12":2,"p30":1,"p16":1,"p26":1,"p18":1,"p29":3,"p24":1,"p17":2,"p5":1,"p32":1,"p6":1},"sin":[{"n":"Calamares","e":22.0,"u":4}],"otros":[]}};
+  var BASEP = {"dic1":{"d":"2026-12-01","h":"2026-12-13","o":"Comandas","uds":{"p1":59,"p3":38,"p15":44,"p2":30,"p0":29,"p16":24,"p4":27,"p17":17,"p13":16,"p19":13,"p18":12,"p26":14,"p27":12,"p10":19,"p6":10,"p11":9,"p24":8,"p22s3":8,"p14":4,"p25":4,"p9":8,"p8":1,"p12":9,"p28":4,"p23":6,"p20s1":4,"p7":7,"p20s2":6,"p22s4":2,"p20s3":4,"p20s0":1,"p30":1,"p21s2":11,"p21s3":8,"p21s1":5,"p21s0":2,"p5":8,"p32":8},"sin":[{"n":"Pan extra","e":4.5,"u":3},{"n":"Carpaccio","e":48,"u":2},{"n":"Unidad alcachofa","e":14,"u":2},{"n":"Croquetas de queso","e":14,"u":1}],"otros":[{"n":"Media de croquetas, sin sabor apuntado","pvp":8,"c":2.17,"u":2}]},"dic2":{"d":"2026-12-18","h":"2026-12-19","o":"Comandas","uds":{"p1":4,"p29":3,"p2":5,"p12":4,"p20s2":1,"p17":4,"p4":6,"p27":1,"p16":3,"p3":2,"p24":1,"p21s2":1,"p21s3":1,"p0":4,"p10":1,"p15":3,"p19":2,"p28":1,"p31":1,"p7":1,"p9":3,"p22s3":1,"p26":1,"p13":1,"p30":1},"sin":[{"n":"Calamares","e":16.5,"u":3},{"n":"Pan extra","e":3.0,"u":2}],"otros":[{"n":"Media de croquetas, sin sabor apuntado","pvp":8,"c":2.17,"u":3}]},"dic3":{"d":"2026-12-20","h":"2026-12-20","o":"Comandas","uds":{"p4":1,"p3":1,"p31":1,"p28":1,"p1":1,"p20s2":1,"p15":3,"p12":2,"p30":1,"p16":1,"p26":1,"p18":1,"p29":3,"p24":1,"p17":2,"p5":1,"p32":1,"p6":1},"sin":[{"n":"Calamares","e":22.0,"u":4}],"otros":[]},"dic4":{"d":"2026-12-24","h":"2026-12-24","o":"Comandas","uds":{"p7":4,"p15":10,"p2":2,"p4":5,"p1":8,"p20s2":2,"p29":12,"p0":10,"p3":9,"p17":3,"p16":9,"p11":1,"p12":2,"p5":6,"p22s3":3,"p10":2,"p18":2,"p32":3,"p26":1,"p24":1,"p27":1,"p28":1,"p13":3,"p31":1,"p21s2":1,"p21s3":1,"p22s4":1},"sin":[{"n":"Calamares","e":66.0,"u":12},{"n":"Unidad alcachofa","e":14,"u":2},{"n":"Pan extra","e":3.0,"u":2}],"otros":[]},"dic5":{"d":"2026-12-25","h":"2026-12-25","o":"Comandas","uds":{"p20s0":1,"p1":12,"p5":13,"p32":8,"p4":2,"p3":4,"p18":2,"p29":13,"p22s3":2,"p24":7,"p12":3,"p0":3,"p27":2,"p8":1,"p11":1,"p19":4,"p17":2,"p13":2,"p28":1,"p31":2,"p26":4,"p16":8,"p7":6,"p15":6,"p21s2":1,"p23":2,"p2":2,"p20s2":1},"sin":[{"n":"Calamares","e":11.0,"u":2},{"n":"Carpaccio","e":48,"u":2},{"n":"Pan extra","e":1.5,"u":1}],"otros":[]}};
   if (window.KALTEST) BASEP = { dic1:BASEP.dic1 };
   /* PERIODOS GUARDADOS: cada uno en su campo de '_v', para que dos telefonos no se pisen */
   function periodos(){
@@ -5464,7 +5464,7 @@ html.noche ::placeholder{color:#8C9391}
     var sem = nom(p), D = p, X = explota(p.uds); if (!X.n){ window.kalAviso('En ese periodo no hay platos con ficha.'); return; }
     sheet = { X:X, sem:sem, k:k };
     var f = Object.keys(X.st).map(function(id){ var o = K.uno(id); return { o:o, q:K.red(X.st[id], 2), s:o.q - X.st[id] }; }).filter(function(r){ return r.s > 1e-6; }).sort(function(a, b){ return (a.q < 0 ? 0 : 1) - (b.q < 0 ? 0 : 1) || a.o.n.localeCompare(b.o.n, 'es'); });
-    var fin = new Date(p.h + 'T23:59:59').getTime(), tarde = f.filter(function(r){ return K.cuando(r.o.id, 'q') > fin; }); f = f.filter(function(r){ return tarde.indexOf(r) < 0; });
+    var tarde = f.filter(function(r){ var rc = K.campo(r.o.id, 'rc'); return rc && rc > p.h; }); f = f.filter(function(r){ return tarde.indexOf(r) < 0; });
         sheet.f = f; var neg = f.filter(function(r){ return r.q < 0; }).length, val = f.reduce(function(s, r){ return s + (K.coste(r.o) || 0) * r.s; }, 0);
     function lis(m){ return Object.keys(m).map(function(id){ return K.uno(id); }).sort(function(a, b){ return a.n.localeCompare(b.n, 'es'); }).map(function(o){ return '<tr><td>' + esc(o.n) + '</td><td>' + cant(o, m[o.id]) + '</td></tr>'; }).join(''); }
     ed.innerHTML = '<h2>Revisa antes de descontar</h2><p class="franja">VENTAS · ' + esc(sem) + '</p><div class="caj"><span>Platos vendidos</span><b>' + X.tot + '</b><span>Productos que bajan</span><b>' + f.length + '</b><span>Valor que sale</span><b>' + K.eur(val) + '</b></div>' +
